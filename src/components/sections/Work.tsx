@@ -10,11 +10,11 @@ export function Work() {
   }));
 
   return (
-    <section id="work" className="py-[4.5rem] md:py-[5.25rem]">
+    <section id="work" className="py-[var(--section-space)]">
       <div className="mb-10 flex items-center justify-between gap-4">
         <h2
           aria-label="Work"
-          className="section-title text-3xl font-semibold tracking-[-0.04em] text-[var(--text)]"
+          className="section-title font-semibold tracking-[-0.04em] text-[var(--text)]"
         >
           <Reveal variant="mask" as="span" underline>
             <span className="section-index" aria-hidden="true">

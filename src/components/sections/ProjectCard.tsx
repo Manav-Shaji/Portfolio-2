@@ -85,7 +85,7 @@ export function ProjectCard({ project }: Props) {
         layoutId={layoutId}
         onClick={() => setIsOpen(true)}
         transition={{ duration: transitionDuration, ease: 'easeOut' }}
-        className="group relative z-[1] block w-full cursor-pointer overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+        className="group relative z-[1] block w-full cursor-pointer overflow-hidden text-left transition-colors hover:bg-[var(--surface)] active:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
       >
         <span className="block h-48 overflow-hidden bg-[var(--surface-raised)]">
           {image}
@@ -176,7 +176,7 @@ export function ProjectCard({ project }: Props) {
                   {project.href ? (
                     <a
                       href={project.href}
-                      className="inline-flex items-center gap-2 text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)]"
+                      className="inline-flex min-h-11 items-center gap-2 text-sm font-medium text-[var(--accent)] transition-colors hover:text-[var(--accent-hover)] focus-visible:text-[var(--accent-hover)] active:text-[var(--text)]"
                     >
                       View case study
                       <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
@@ -194,7 +194,7 @@ export function ProjectCard({ project }: Props) {
                 type="button"
                 aria-label="Close project details"
                 onClick={onClose}
-                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </button>

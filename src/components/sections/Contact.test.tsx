@@ -81,8 +81,8 @@ describe('Contact', () => {
     render(<ContactForm />);
     const form = within(screen.getByRole('button', { name: 'Send message' }).closest('form')!);
 
-    fireEvent.change(form.getByLabelText('Name'), { target: { value: 'Manav Shaji' } });
-    fireEvent.change(form.getByLabelText('Email'), { target: { value: 'manav@example.com' } });
+    fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Manav Shaji' } });
+    fireEvent.change(form.getByLabelText('Email address'), { target: { value: 'manav@example.com' } });
     fireEvent.change(form.getByLabelText('Message'), {
       target: { value: 'I would like to discuss a role.' },
     });
@@ -104,10 +104,18 @@ describe('Contact', () => {
       expect(toast.success).toHaveBeenCalledWith(
         'Message sent — I will get back to you soon.',
       );
-      expect(form.getByLabelText('Name')).toHaveValue('');
-      expect(form.getByLabelText('Email')).toHaveValue('');
+      expect(form.getByLabelText('Your name')).toHaveValue('');
+      expect(form.getByLabelText('Email address')).toHaveValue('');
       expect(form.getByLabelText('Message')).toHaveValue('');
+      expect(screen.getByRole('button', { name: 'Message sent' })).toBeDisabled();
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Message sent — I will get back to you soon.',
+      );
     });
+
+    fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Manav' } });
+    expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled();
+    expect(screen.getByRole('status')).toBeEmptyDOMElement();
   });
 
   it('shows a failure message and keeps entered values when delivery fails', async () => {
@@ -122,8 +130,8 @@ describe('Contact', () => {
     render(<ContactForm />);
     const form = within(screen.getByRole('button', { name: 'Send message' }).closest('form')!);
 
-    fireEvent.change(form.getByLabelText('Name'), { target: { value: 'Manav Shaji' } });
-    fireEvent.change(form.getByLabelText('Email'), { target: { value: 'manav@example.com' } });
+    fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Manav Shaji' } });
+    fireEvent.change(form.getByLabelText('Email address'), { target: { value: 'manav@example.com' } });
     fireEvent.change(form.getByLabelText('Message'), {
       target: { value: 'I would like to discuss a role.' },
     });
@@ -133,17 +141,21 @@ describe('Contact', () => {
       expect(toast.error).toHaveBeenCalledWith(
         'Could not send your message. Please try again.',
       );
+      expect(screen.getByRole('button', { name: 'Try again' })).toBeEnabled();
+      expect(screen.getByRole('status')).toHaveTextContent(
+        'Could not send your message. Please try again.',
+      );
     });
-    expect(form.getByLabelText('Name')).toHaveValue('Manav Shaji');
-    expect(form.getByLabelText('Email')).toHaveValue('manav@example.com');
+    expect(form.getByLabelText('Your name')).toHaveValue('Manav Shaji');
+    expect(form.getByLabelText('Email address')).toHaveValue('manav@example.com');
     expect(form.getByLabelText('Message')).toHaveValue('I would like to discuss a role.');
   });
 
   it('associates validation errors with fields and exposes their limits', async () => {
     render(<ContactForm />);
 
-    const name = screen.getByLabelText('Name');
-    const email = screen.getByLabelText('Email');
+    const name = screen.getByLabelText('Your name');
+    const email = screen.getByLabelText('Email address');
     const message = screen.getByLabelText('Message');
 
     expect(name).toHaveAttribute('maxLength', '100');
@@ -172,6 +184,7 @@ describe('Contact', () => {
       expect(
         screen.getByText('Tell me a bit more about your project or role.'),
       ).toHaveAttribute('id', 'message-error');
+      expect(screen.getAllByRole('alert')).toHaveLength(3);
     });
   });
 
@@ -246,18 +259,24 @@ describe('Contact', () => {
     render(<ContactForm />);
     const form = within(screen.getByRole('button', { name: 'Send message' }).closest('form')!);
 
-    fireEvent.change(form.getByLabelText('Name'), { target: { value: 'Manav Shaji' } });
-    fireEvent.change(form.getByLabelText('Email'), { target: { value: 'manav@example.com' } });
+    fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Manav Shaji' } });
+    fireEvent.change(form.getByLabelText('Email address'), { target: { value: 'manav@example.com' } });
     fireEvent.change(form.getByLabelText('Message'), {
       target: { value: 'I would like to discuss a role.' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Send message' }));
 
-    const pendingButton = await screen.findByRole('button', { name: 'Sending...' });
+    const pendingButton = await screen.findByRole('button', { name: 'Sending message…' });
     expect(pendingButton).toBeDisabled();
+    expect(screen.getByRole('status')).toHaveTextContent('Sending your message…');
     fireEvent.click(pendingButton);
+    fireEvent.submit(pendingButton.closest('form')!);
+    fireEvent.submit(pendingButton.closest('form')!);
     expect(fetch).toHaveBeenCalledTimes(1);
     resolveResponse?.(new Response(JSON.stringify({ success: true }), { status: 200 }));
-    await waitFor(() => expect(toast.success).toHaveBeenCalled());
+    await waitFor(() => {
+      expect(toast.success).toHaveBeenCalled();
+      expect(screen.getByRole('button', { name: 'Message sent' })).toBeDisabled();
+    });
   });
 });

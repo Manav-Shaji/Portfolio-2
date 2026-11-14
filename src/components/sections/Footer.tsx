@@ -15,7 +15,7 @@ export function Footer() {
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="inline-flex min-h-11 items-center px-2 text-sm font-normal text-[var(--text-muted)] underline decoration-transparent underline-offset-[6px] transition-[color,text-decoration-color] duration-200 hover:text-[var(--text)] hover:decoration-[var(--accent)] focus-visible:text-[var(--text)] focus-visible:decoration-[var(--accent)]"
+                className="inline-flex min-h-11 items-center px-2 text-sm font-normal text-[var(--text-muted)] underline decoration-transparent underline-offset-[6px] transition-[color,text-decoration-color] duration-200 hover:text-[var(--text)] hover:decoration-[var(--accent)] focus-visible:text-[var(--text)] focus-visible:decoration-[var(--accent)] active:text-[var(--accent)]"
               >
                 {item.label}
               </a>
@@ -29,7 +29,7 @@ export function Footer() {
             <SocialLinks size="md" />
             <a
               href="#home"
-              className="group hidden min-h-11 items-center gap-1 whitespace-nowrap font-mono text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text)] focus-visible:text-[var(--text)] lg:translate-x-4 lg:inline-flex"
+              className="group hidden min-h-11 items-center gap-1 whitespace-nowrap font-mono text-sm text-[var(--text-muted)] transition-colors hover:text-[var(--text)] focus-visible:text-[var(--text)] active:text-[var(--accent)] lg:translate-x-4 lg:inline-flex"
             >
               Back to top
               <span

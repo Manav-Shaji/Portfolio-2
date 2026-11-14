@@ -11,7 +11,6 @@ type Props = {
   children: ReactNode;
   className?: string;
   staggerDelay?: number;
-  parallax?: boolean;
   underline?: boolean;
   'aria-hidden'?: boolean;
 };
@@ -74,7 +73,6 @@ export function Reveal({
   children,
   className = '',
   staggerDelay = 0.08,
-  parallax = false,
   underline = false,
   'aria-hidden': ariaHidden,
 }: Props) {
@@ -82,7 +80,6 @@ export function Reveal({
   const rootRef = useRef<HTMLElement | null>(null);
   const maskContentRef = useRef<HTMLSpanElement | null>(null);
   const underlineRef = useRef<HTMLSpanElement | null>(null);
-  const parallaxContentRef = useRef<HTMLDivElement | null>(null);
   const setRootRef = useCallback((element: HTMLElement | null) => {
     rootRef.current = element;
   }, []);
@@ -164,22 +161,6 @@ export function Reveal({
                   },
                 );
 
-                if (parallax && parallaxContentRef.current) {
-                  gsap.fromTo(
-                    parallaxContentRef.current,
-                    { y: -20 },
-                    {
-                      y: 20,
-                      ease: 'none',
-                      scrollTrigger: {
-                        trigger: root,
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: true,
-                      },
-                    },
-                  );
-                }
               }
             }, root);
 
@@ -197,7 +178,7 @@ export function Reveal({
       observer.disconnect();
       revertAnimation?.();
     };
-  }, [parallax, prefersReducedMotion, staggerDelay, underline, variant]);
+  }, [prefersReducedMotion, staggerDelay, underline, variant]);
 
   const content =
     variant === 'mask' ? (
@@ -215,10 +196,6 @@ export function Reveal({
           />
         )}
       </>
-    ) : variant === 'clip' && parallax ? (
-      <div ref={parallaxContentRef} className="block w-full">
-        {children}
-      </div>
     ) : (
       children
     );

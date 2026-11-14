@@ -145,7 +145,7 @@ export function Navigation() {
                   href={`#${item.id}`}
                   aria-current={activeSection === item.id ? 'location' : undefined}
                   onClick={(event) => handleSectionLinkClick(event, item.id)}
-                  className={`group relative text-sm text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text)] ${
+                  className={`group relative inline-flex min-h-11 items-center text-sm text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text)] active:text-[var(--accent)] ${
                     activeSection === item.id ? 'text-[var(--text)]' : ''
                   }`}
                 >
@@ -166,7 +166,7 @@ export function Navigation() {
                 <a
                   href={site.resumeUrl}
                   download
-                  className="mint-cta premium-border inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)]"
+                  className="mint-cta premium-border inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)] active:translate-y-px motion-reduce:active:translate-y-0"
                 >
                   Resume
                   <Download className="h-4 w-4" />
@@ -206,7 +206,7 @@ export function Navigation() {
                       href={`#${item.id}`}
                       aria-current={activeSection === item.id ? 'location' : undefined}
                       onClick={(event) => handleSectionLinkClick(event, item.id)}
-                      className={`flex min-h-11 items-center rounded-full px-3 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] ${
+                      className={`flex min-h-11 items-center rounded-full px-3 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] active:text-[var(--accent)] ${
                         activeSection === item.id
                           ? 'bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] text-[var(--text)]'
                           : ''

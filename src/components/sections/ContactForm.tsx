@@ -2,9 +2,13 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Send } from 'lucide-react';
+import { motion } from 'motion/react';
+import { useRef, useState, type FormEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
+import { Button } from '@/components/primitives/button';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { CONTACT_LIMITS, contactSchema } from '@/lib/contact';
 import type { ContactFormValues } from '@/lib/contact';
 
@@ -12,13 +16,41 @@ const contactResponseSchema = z.object({
   error: z.string().optional(),
 });
 
+type ValidationMessageProps = {
+  id: string;
+  message: string;
+  prefersReducedMotion: boolean;
+};
+
+function ValidationMessage({ id, message, prefersReducedMotion }: ValidationMessageProps) {
+  return (
+    <motion.p
+      id={id}
+      role="alert"
+      initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: 'easeOut' }}
+      className="mt-2 text-sm text-red-300"
+    >
+      {message}
+    </motion.p>
+  );
+}
+
 export function ContactForm() {
+  const [submissionState, setSubmissionState] = useState<'idle' | 'success' | 'error'>('idle');
+  const [feedbackMessage, setFeedbackMessage] = useState('');
+  const submissionInProgress = useRef(false);
+  const prefersReducedMotion = usePrefersReducedMotion();
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: { name: '', email: '', message: '', company_url: '' },
   });
 
   const onSubmit = async (values: ContactFormValues) => {
+    setSubmissionState('idle');
+    setFeedbackMessage('');
+
     try {
       const response = await fetch('/api/contact', {
         method: 'POST',
@@ -29,28 +61,56 @@ export function ContactForm() {
       if (!response.ok) {
         const result: unknown = await response.json();
         const parsed = contactResponseSchema.safeParse(result);
-        toast.error(
+        const message =
           parsed.success && parsed.data.error
             ? parsed.data.error
-            : 'Could not send your message. Please try again.',
-        );
+            : 'Could not send your message. Please try again.';
+        setSubmissionState('error');
+        setFeedbackMessage(message);
+        toast.error(message);
         return;
       }
 
-      toast.success('Message sent — I will get back to you soon.');
+      const message = 'Message sent — I will get back to you soon.';
+      setSubmissionState('success');
+      setFeedbackMessage(message);
+      toast.success(message);
       form.reset();
     } catch (error) {
       console.error(
         'Contact message submission failed:',
         error instanceof Error ? error.name : typeof error,
       );
-      toast.error('Could not send your message. Please try again.');
+      const message = 'Could not send your message. Please try again.';
+      setSubmissionState('error');
+      setFeedbackMessage(message);
+      toast.error(message);
+    }
+  };
+
+  const handleFormSubmit = async (event: FormEvent<HTMLFormElement>) => {
+    if (submissionInProgress.current) {
+      event.preventDefault();
+      return;
+    }
+
+    submissionInProgress.current = true;
+    try {
+      await form.handleSubmit(onSubmit)(event);
+    } finally {
+      submissionInProgress.current = false;
     }
   };
 
   return (
     <form
-      onSubmit={form.handleSubmit(onSubmit)}
+      onSubmit={handleFormSubmit}
+      onChange={() => {
+        if (submissionState !== 'idle') {
+          setSubmissionState('idle');
+          setFeedbackMessage('');
+        }
+      }}
       className="premium-border premium-card relative rounded-[28px] border border-[var(--border)] bg-[rgba(255,255,255,0.02)] p-6"
     >
       <input
@@ -62,10 +122,10 @@ export function ContactForm() {
         aria-hidden="true"
         className="absolute -left-[10000px] h-px w-px overflow-hidden"
       />
-      <div className="flow-root">
+      <div className="grid gap-5 md:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm text-[var(--text-muted)]">
-            Name
+            Your name
           </label>
           <input
             id="name"
@@ -75,19 +135,21 @@ export function ContactForm() {
             aria-required="true"
             aria-invalid={Boolean(form.formState.errors.name)}
             aria-describedby={form.formState.errors.name ? 'name-error' : undefined}
-            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)]"
+            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
             placeholder="Your name"
           />
           {form.formState.errors.name && (
-            <p id="name-error" className="mt-2 text-sm text-red-300">
-              {form.formState.errors.name.message}
-            </p>
+            <ValidationMessage
+              id="name-error"
+              message={form.formState.errors.name.message ?? ''}
+              prefersReducedMotion={prefersReducedMotion}
+            />
           )}
         </div>
 
         <div>
           <label htmlFor="email" className="mb-2 block text-sm text-[var(--text-muted)]">
-            Email
+            Email address
           </label>
           <input
             id="email"
@@ -98,13 +160,15 @@ export function ContactForm() {
             aria-required="true"
             aria-invalid={Boolean(form.formState.errors.email)}
             aria-describedby={form.formState.errors.email ? 'email-error' : undefined}
-            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)]"
-            placeholder="your@email.com"
+            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
+            placeholder="you@example.com"
           />
           {form.formState.errors.email && (
-            <p id="email-error" className="mt-2 text-sm text-red-300">
-              {form.formState.errors.email.message}
-            </p>
+            <ValidationMessage
+              id="email-error"
+              message={form.formState.errors.email.message ?? ''}
+              prefersReducedMotion={prefersReducedMotion}
+            />
           )}
         </div>
 
@@ -120,24 +184,44 @@ export function ContactForm() {
             aria-required="true"
             aria-invalid={Boolean(form.formState.errors.message)}
             aria-describedby={form.formState.errors.message ? 'message-error' : undefined}
-            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)]"
-            placeholder="Tell me about the role, product, or problem you’re solving."
+            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
+            placeholder="Share a little about the role, product, or problem."
           />
           {form.formState.errors.message && (
-            <p id="message-error" className="mt-2 text-sm text-red-300">
-              {form.formState.errors.message.message}
-            </p>
+            <ValidationMessage
+              id="message-error"
+              message={form.formState.errors.message.message ?? ''}
+              prefersReducedMotion={prefersReducedMotion}
+            />
           )}
         </div>
 
-        <button
+        <Button
           type="submit"
-          disabled={form.formState.isSubmitting}
-          className="mint-cta premium-border mt-1 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)] disabled:cursor-not-allowed disabled:opacity-70 md:col-span-2 md:justify-self-start"
+          size="lg"
+          disabled={form.formState.isSubmitting || submissionState === 'success'}
+          className="mint-cta premium-border min-h-11 justify-self-start rounded-full bg-[var(--accent)] px-5 py-3 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)] disabled:cursor-not-allowed disabled:opacity-70 md:col-span-2"
         >
-          {form.formState.isSubmitting ? 'Sending...' : 'Send message'}
-          <Send className="h-4 w-4" />
-        </button>
+          {form.formState.isSubmitting
+            ? 'Sending message…'
+            : submissionState === 'success'
+              ? 'Message sent'
+              : submissionState === 'error'
+                ? 'Try again'
+                : 'Send message'}
+          <Send aria-hidden="true" className="h-4 w-4" />
+        </Button>
+
+        <p
+          role="status"
+          aria-live="polite"
+          aria-atomic="true"
+          className={`min-h-6 text-sm ${
+            submissionState === 'error' ? 'text-red-300' : 'text-[var(--text-muted)]'
+          } md:col-span-2`}
+        >
+          {form.formState.isSubmitting ? 'Sending your message…' : feedbackMessage}
+        </p>
       </div>
     </form>
   );

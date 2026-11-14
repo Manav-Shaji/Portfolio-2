@@ -4,11 +4,11 @@ import { ContactFormLoader } from './ContactFormLoader';
 
 export function Contact() {
   return (
-    <section id="contact" className="py-[4.5rem] md:py-[5.25rem]">
+    <section id="contact" className="py-[var(--section-space)]">
       <div className="mb-8 flex items-center gap-3">
         <h2
           aria-label="Contact"
-          className="section-title text-3xl font-semibold tracking-[-0.04em] text-[var(--text)]"
+          className="section-title font-semibold tracking-[-0.04em] text-[var(--text)]"
         >
           <Reveal variant="mask" as="span" underline>
             <span className="section-index" aria-hidden="true">

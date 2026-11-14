@@ -115,10 +115,10 @@ export function ContactInfoCard() {
         <dl className="mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)]">
           <div className="flex items-center justify-between gap-3 py-1">
             <dt className="shrink-0 font-mono text-[12px] text-[var(--text-muted)]">Email</dt>
-            <dd className="flex min-w-0 items-center gap-2">
+            <dd className="flex min-w-0 flex-wrap items-center justify-end gap-2">
               <a
                 href={`mailto:${site.email}`}
-                className="whitespace-nowrap text-right text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)]"
+                className="inline-flex min-h-11 min-w-0 items-center break-all text-right text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)] active:text-[var(--accent)]"
               >
                 {site.email}
               </a>
@@ -126,7 +126,7 @@ export function ContactInfoCard() {
                 type="button"
                 aria-label="Copy email address"
                 onClick={handleCopyEmail}
-                className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)]"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 motion-reduce:active:scale-100"
               >
                 <Copy aria-hidden="true" size={15} />
               </button>

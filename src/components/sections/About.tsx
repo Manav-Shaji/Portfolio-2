@@ -8,10 +8,10 @@ export function About() {
   const profileImage = getProfileImage();
 
   return (
-    <section id="about" className="py-[4.5rem] md:py-[5.25rem]">
+    <section id="about" className="py-[var(--section-space)]">
       <div className="mb-8 flex flex-col items-start gap-2">
         <span className="section-tag">01</span>
-        <h2 className="section-title text-3xl font-semibold tracking-[-0.04em] text-[var(--text)]">
+        <h2 className="section-title font-semibold tracking-[-0.04em] text-[var(--text)]">
           <Reveal variant="mask" as="span" underline>
             <span className="section-title-word section-title-keyword">About</span>
           </Reveal>

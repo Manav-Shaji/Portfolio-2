@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Instrument_Serif, Inter, Geist_Mono } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { Analytics } from '@vercel/analytics/next';
@@ -24,35 +24,52 @@ const instrumentSerif = Instrument_Serif({
   variable: '--font-serif',
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
+const isLocalSiteUrl =
+  !configuredSiteUrl ||
+  ['localhost', '127.0.0.1', '::1'].includes(new URL(configuredSiteUrl).hostname);
+const metadataBase =
+  configuredSiteUrl && !isLocalSiteUrl ? new URL(configuredSiteUrl) : undefined;
 const siteTitle = 'Manav Shaji | Full-Stack Developer';
 const siteDescription =
   'Developer portfolio for Manav Shaji, focusing on frontend and full-stack product engineering.';
 
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  ...(metadataBase
+    ? {
+        metadataBase,
+        alternates: {
+          canonical: '/',
+        },
+      }
+    : {}),
   title: {
     default: siteTitle,
     template: '%s | Manav Shaji',
   },
   description: siteDescription,
-  alternates: {
-    canonical: '/',
-  },
   openGraph: {
     title: siteTitle,
     description: siteDescription,
     type: 'website',
     siteName: 'Manav Shaji',
-    url: '/',
-    images: [{ url: '/opengraph-image' }],
+    ...(metadataBase
+      ? {
+          url: '/',
+          images: [{ url: '/opengraph-image' }],
+        }
+      : {}),
   },
   twitter: {
     card: 'summary_large_image',
     title: siteTitle,
     description: siteDescription,
-    images: ['/opengraph-image'],
+    ...(metadataBase ? { images: ['/opengraph-image'] } : {}),
   },
+};
+
+export const viewport: Viewport = {
+  themeColor: '#050505',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
