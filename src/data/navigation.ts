@@ -4,10 +4,3 @@ export const navItems = [
   { id: 'skills', label: 'Skills' },
   { id: 'contact', label: 'Contact' },
 ] as const;
-
-export const quickActions = [
-  { label: 'About me', target: 'about' },
-  { label: 'Selected work', target: 'work' },
-  { label: 'Skills', target: 'skills' },
-  { label: 'Contact', target: 'contact' },
-] as const;

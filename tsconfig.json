@@ -12,7 +12,10 @@
     "moduleResolution": "bundler",
     "ignoreDeprecations": "5.0",
     "paths": {
+      "@/components/primitives/*": ["./src/components/primitives/*"],
+      "@/components/watermelon/*": ["./src/components/watermelon/*"],
       "@/components/*": ["./src/components/*"],
+      "@/lib/utils": ["./src/lib/utils.ts"],
       "@/hooks/*": ["./src/hooks/*"],
       "@/data/*": ["./src/data/*"],
       "@/lib/*": ["./src/lib/*"]

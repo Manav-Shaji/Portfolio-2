@@ -59,7 +59,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} ${instrumentSerif.variable}`}
+      className={`${inter.variable} ${geistMono.variable} ${instrumentSerif.variable} dark`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased">

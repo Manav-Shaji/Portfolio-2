@@ -3,6 +3,15 @@
 import { useEffect, useState } from 'react';
 import type { MouseEvent } from 'react';
 import { Download, Menu, X } from 'lucide-react';
+import { Button } from '@/components/primitives/button';
+import {
+  Sheet,
+  SheetContent,
+  SheetDescription,
+  SheetHeader,
+  SheetTitle,
+  SheetTrigger,
+} from '@/components/primitives/sheet';
 import { navItems } from '@/data/navigation';
 import { site } from '@/data/site';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
@@ -96,17 +105,6 @@ export function Navigation() {
     return () => observer.disconnect();
   }, []);
 
-  useEffect(() => {
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
-        setMenuOpen(false);
-      }
-    };
-
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, []);
-
   const navigateTo = (id: string) => {
     scrollToSection(id, reducedMotion);
     setMenuOpen(false);
@@ -129,7 +127,7 @@ export function Navigation() {
             <a
               href="#home"
               className="flex items-center gap-2 text-left"
-              aria-label="Go to the home section"
+              aria-label="MS Manav Shaji"
               onClick={(event) => handleSectionLinkClick(event, 'home')}
             >
               <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[rgba(255,255,255,0.02)] font-mono text-[0.75rem] font-medium text-[var(--accent-hover)]">
@@ -176,47 +174,63 @@ export function Navigation() {
               )}
             </div>
 
-            <button
-              type="button"
-              aria-expanded={menuOpen}
-              aria-label="Toggle mobile navigation"
-              onClick={() => setMenuOpen((current) => !current)}
-              className="premium-border inline-flex items-center justify-center rounded-full border border-[var(--border)] p-2 text-[var(--text)] md:hidden"
-            >
-              {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-            </button>
+            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+              <SheetTrigger asChild>
+                <Button
+                  type="button"
+                  variant="ghost"
+                  size="icon"
+                  aria-expanded={menuOpen}
+                  aria-label="Toggle mobile navigation"
+                  className="premium-border min-h-11 min-w-11 rounded-full border border-[var(--border)] text-[var(--text)] md:hidden"
+                >
+                  {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+                </Button>
+              </SheetTrigger>
+              <SheetContent
+                side="right"
+                className="w-[min(20rem,calc(100vw-2rem))] border-l border-[var(--border)] bg-[var(--bg)] p-6 text-[var(--text)]"
+              >
+                <SheetHeader className="px-0 pb-2 pt-8">
+                  <SheetTitle className="text-left text-base font-semibold tracking-[0.04em] text-[var(--text)]">
+                    Site navigation
+                  </SheetTitle>
+                  <SheetDescription className="text-left text-[var(--text-muted)]">
+                    Choose a section or download the resume.
+                  </SheetDescription>
+                </SheetHeader>
+                <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
+                  {navItems.map((item) => (
+                    <a
+                      key={item.id}
+                      href={`#${item.id}`}
+                      aria-current={activeSection === item.id ? 'location' : undefined}
+                      onClick={(event) => handleSectionLinkClick(event, item.id)}
+                      className={`flex min-h-11 items-center rounded-full px-3 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] ${
+                        activeSection === item.id
+                          ? 'bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] text-[var(--text)]'
+                          : ''
+                      }`}
+                    >
+                      {item.label}
+                    </a>
+                  ))}
+                  {site.resumeUrl !== null && (
+                    <a
+                      href={site.resumeUrl}
+                      download
+                      onClick={() => setMenuOpen(false)}
+                      className="mint-cta premium-border mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-[filter,box-shadow] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)]"
+                    >
+                      Resume
+                      <Download className="h-4 w-4" />
+                    </a>
+                  )}
+                </nav>
+              </SheetContent>
+            </Sheet>
           </nav>
 
-          {menuOpen && (
-            <div className="mt-3 flex flex-col gap-2 border-t border-[var(--border)] pt-3 md:hidden">
-              {navItems.map((item) => (
-                <a
-                  key={item.id}
-                  href={`#${item.id}`}
-                  aria-current={activeSection === item.id ? 'location' : undefined}
-                  onClick={(event) => handleSectionLinkClick(event, item.id)}
-                  className={`rounded-full px-3 py-2 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[rgba(255,255,255,0.02)] hover:text-[var(--text)] ${
-                    activeSection === item.id
-                      ? 'bg-[rgba(126,240,192,0.08)] text-[var(--text)]'
-                      : ''
-                  }`}
-                >
-                  {item.label}
-                </a>
-              ))}
-              {site.resumeUrl !== null && (
-                <a
-                  href={site.resumeUrl}
-                  download
-                  onClick={() => setMenuOpen(false)}
-                  className="mint-cta premium-border mt-2 inline-flex items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-[filter,box-shadow] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)]"
-                >
-                  Resume
-                  <Download className="h-4 w-4" />
-                </a>
-              )}
-            </div>
-          )}
         </div>
       </header>
     </>

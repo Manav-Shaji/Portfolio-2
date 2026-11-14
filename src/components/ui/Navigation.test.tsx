@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { Navigation } from './Navigation';
 
@@ -48,6 +48,12 @@ describe('Navigation', () => {
     expect(screen.queryByRole('button', { name: /Quick nav/ })).not.toBeInTheDocument();
   });
 
+  it('uses the visible brand text as the home link name', () => {
+    renderNavigation();
+
+    expect(screen.getByRole('link', { name: 'MS Manav Shaji' })).toBeInTheDocument();
+  });
+
   it('renders the configured resume download link', () => {
     renderNavigation();
 
@@ -69,23 +75,71 @@ describe('Navigation', () => {
     await waitFor(() => expect(section).toHaveFocus());
   });
 
-  it('does not open command navigation from Cmd+K or Ctrl+K', () => {
-    renderNavigation();
-    fireEvent.keyDown(window, { key: 'k', metaKey: true });
-    fireEvent.keyDown(window, { key: 'k', ctrlKey: true });
+  it('marks the visible section as current in navigation', () => {
+    class ActiveSectionObserver implements IntersectionObserver {
+      readonly root = null;
+      readonly rootMargin = '';
+      readonly thresholds = [0];
 
-    expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
+      constructor(private readonly callback: IntersectionObserverCallback) {}
+
+      observe(target: Element) {
+        if (target.id === 'about') {
+          this.callback(
+            [{ target, isIntersecting: true, intersectionRatio: 1 } as IntersectionObserverEntry],
+            this,
+          );
+        }
+      }
+
+      disconnect() {}
+      unobserve() {}
+      takeRecords() {
+        return [];
+      }
+    }
+
+    vi.stubGlobal('IntersectionObserver', ActiveSectionObserver);
+    renderNavigation();
+
+    expect(screen.getByRole('link', { name: 'About' })).toHaveAttribute(
+      'aria-current',
+      'location',
+    );
   });
 
-  it('closes the mobile menu with Escape', () => {
+  it('opens the mobile navigation and returns focus to its trigger after Escape', async () => {
+    renderNavigation();
+    const menuButton = screen.getByRole('button', { name: 'Toggle mobile navigation' });
+
+    menuButton.focus();
+    fireEvent.click(menuButton);
+    expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    expect(screen.getByRole('dialog', { name: 'Site navigation' })).toBeInTheDocument();
+
+    fireEvent.keyDown(screen.getByRole('dialog', { name: 'Site navigation' }), {
+      key: 'Escape',
+    });
+
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Site navigation' })).not.toBeInTheDocument();
+      expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    });
+    expect(menuButton).toHaveFocus();
+  });
+
+  it('closes the mobile navigation after selecting a section', async () => {
     renderNavigation();
     const menuButton = screen.getByRole('button', { name: 'Toggle mobile navigation' });
 
     fireEvent.click(menuButton);
-    expect(menuButton).toHaveAttribute('aria-expanded', 'true');
+    const mobileNavigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    fireEvent.click(within(mobileNavigation).getByRole('link', { name: 'About' }));
 
-    fireEvent.keyDown(window, { key: 'Escape' });
-
-    expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    expect(window.location.hash).toBe('#about');
+    await waitFor(() => {
+      expect(screen.queryByRole('dialog', { name: 'Site navigation' })).not.toBeInTheDocument();
+      expect(menuButton).toHaveAttribute('aria-expanded', 'false');
+    });
   });
 });
