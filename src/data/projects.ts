@@ -4,6 +4,7 @@ export type Project = Readonly<{
   summary: string;
   stack: readonly string[];
   href?: string;
+  image?: string;
 }>;
 
 export const projects: readonly Project[] = [

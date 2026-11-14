@@ -423,14 +423,6 @@ html[data-page-hidden='true'] .background-code-snippet {
   box-shadow: 0 20px 60px color-mix(in srgb, var(--black) 20%, transparent);
 }
 
-.premium-border[data-project-card][data-has-link='false']:hover::after {
-  animation: none;
-}
-
-.premium-card[data-project-card][data-has-link='false']:hover {
-  box-shadow: none;
-}
-
 .gradient-divider {
   position: relative;
   border-top: 0;

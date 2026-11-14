@@ -1,9 +1,12 @@
-import { Sparkles } from 'lucide-react';
 import { Reveal } from '@/components/effects/Reveal';
 import { AboutParagraph } from './AboutParagraph';
+import { ProfileCard } from './ProfileCard';
 import { aboutStatement, introStats } from '@/data/site';
+import { getProfileImage } from '@/lib/profileImage';
 
 export function About() {
+  const profileImage = getProfileImage();
+
   return (
     <section id="about" className="py-[4.5rem] md:py-[5.25rem]">
       <div className="mb-8 flex flex-col items-start gap-2">
@@ -30,33 +33,7 @@ export function About() {
           </div>
         </div>
 
-        <div className="premium-border premium-card rounded-3xl border border-[var(--border)] bg-[rgba(255,255,255,0.02)] p-5">
-          <div className="flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center rounded-full bg-[rgba(126,240,192,0.1)] text-[var(--accent-hover)]">
-              <Sparkles className="h-5 w-5" />
-            </div>
-            <div>
-              <p className="text-sm text-[var(--text-muted)]">Current focus</p>
-              <p className="mt-1 text-lg font-medium text-[var(--text)]">
-                Full-stack product work
-              </p>
-            </div>
-          </div>
-          <ul className="mt-6 space-y-4 text-sm text-[var(--text-muted)]">
-            <li className="flex items-start gap-3">
-              <span className="mt-1 h-2 w-2 rounded-full bg-[var(--accent)]" />
-              Building responsive interfaces with a strong eye for usability and detail.
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="mt-1 h-2 w-2 rounded-full bg-[var(--accent)]" />
-              Connecting front-end design to backend data flows and production constraints.
-            </li>
-            <li className="flex items-start gap-3">
-              <span className="mt-1 h-2 w-2 rounded-full bg-[var(--accent)]" />
-              Improving workflow clarity through cleaner architecture and thoughtful iteration.
-            </li>
-          </ul>
-        </div>
+        <ProfileCard image={profileImage} />
       </div>
 
       <Reveal

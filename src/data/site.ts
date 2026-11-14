@@ -8,6 +8,17 @@ export const introStats = [
   ['Based in', 'India'],
 ];
 
+export const profile = {
+  name: 'Manav Shaji',
+  role: 'Frontend & Full-Stack Developer',
+} as const;
+
+export const focusPoints = [
+  'Building responsive interfaces with a strong eye for usability and detail.',
+  'Connecting front-end design to backend data flows and production constraints.',
+  'Improving workflow clarity through cleaner architecture and thoughtful iteration.',
+] as const;
+
 export const aboutStatement =
   'I enjoy turning product requirements into experiences that feel clear, polished, and reliable. My work sits at the intersection of design thinking, front-end craft, and practical engineering decisions that keep teams moving.';
 
