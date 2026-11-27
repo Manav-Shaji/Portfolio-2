@@ -82,13 +82,8 @@ export function ContactInfoCard() {
   return (
     <article
       aria-label="Contact details"
-      className="premium-border premium-card relative flex h-full flex-col overflow-hidden rounded-[28px] border border-[var(--border)] bg-[rgba(255,255,255,0.02)] p-5 md:p-6"
+      className="relative flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6"
     >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute -bottom-20 -right-20 z-[1] h-64 w-64 rounded-full bg-[radial-gradient(ellipse_at_bottom_right,rgba(126,240,192,0.07),transparent_68%)]"
-      />
-
       <Reveal
         variant="stagger"
         staggerDelay={0.04}
@@ -104,10 +99,10 @@ export function ContactInfoCard() {
           </p>
         </div>
 
-        <p className="mt-2 inline-flex w-fit items-center gap-2 rounded-full border border-[var(--border)] px-3 py-1 font-mono text-[12px] text-[var(--text-muted)] sm:text-[13px]">
+        <p className="mt-4 inline-flex w-fit items-center gap-2 border-l-2 border-[var(--accent)] pl-3 font-mono text-[12px] text-[var(--text-muted)] sm:text-[13px]">
           <span
             aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)] motion-safe:animate-pulse"
+            className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
           />
           Open to full-time roles · 2026
         </p>
@@ -157,14 +152,14 @@ export function ContactInfoCard() {
         </dl>
 
         <div className="mt-2">
-          <p className="font-mono text-[12px] uppercase tracking-[0.12em] text-[var(--text-muted)]">
+          <p className="text-[12px] text-[var(--text-muted)]">
             How I can help
           </p>
           <ul className="flex flex-wrap gap-1.5" aria-label="How I can help">
             {services.map((service) => (
               <li
                 key={service}
-                className="rounded-full border border-[var(--border)] px-2.5 py-0.5 text-[12px] leading-4 text-[var(--text-muted)]"
+                className="border-l border-[var(--border)] pl-2.5 text-[12px] leading-5 text-[var(--text-muted)]"
               >
                 {service}
               </li>
@@ -177,7 +172,7 @@ export function ContactInfoCard() {
             <a
               href={site.resumeUrl}
               download
-              className="mint-cta premium-border inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[#050505] transition-colors hover:bg-[var(--accent-hover)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)]"
+              className="mint-cta inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[#050505] transition-colors hover:bg-[var(--accent-hover)]"
             >
               Download resume
               <ArrowDownToLine aria-hidden="true" size={16} />

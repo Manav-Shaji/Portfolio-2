@@ -118,10 +118,10 @@ export function Navigation() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 mx-auto w-full max-w-6xl px-4 pb-2 pt-4 md:px-6">
+      <header className="site-header sticky top-0 z-40 mx-auto w-full max-w-6xl px-4 md:px-6">
         <div
           data-site-nav
-          className="premium-border premium-navbar rounded-full border border-[var(--border)] bg-[rgba(5,5,5,0.78)] px-4 py-3 shadow-[0_12px_38px_rgba(0,0,0,0.28)] backdrop-blur-xl"
+          className="site-navigation border-b border-[var(--border)] px-0 py-3"
         >
           <nav className="flex items-center justify-between gap-3">
             <a
@@ -130,10 +130,10 @@ export function Navigation() {
               aria-label="MS Manav Shaji"
               onClick={(event) => handleSectionLinkClick(event, 'home')}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-full border border-[var(--border)] bg-[rgba(255,255,255,0.02)] font-mono text-[0.75rem] font-medium text-[var(--accent-hover)]">
+              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] font-mono text-[0.75rem] font-medium text-[var(--text)]">
                 MS
               </span>
-              <span className="text-sm font-medium tracking-[0.12em] text-[var(--text)] uppercase">
+              <span className="text-sm font-medium text-[var(--text)]">
                 Manav Shaji
               </span>
             </a>
@@ -166,7 +166,7 @@ export function Navigation() {
                 <a
                   href={site.resumeUrl}
                   download
-                  className="mint-cta premium-border inline-flex min-h-11 items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)] active:translate-y-px motion-reduce:active:translate-y-0"
+                  className="mint-cta inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] active:bg-[var(--accent)]"
                 >
                   Resume
                   <Download className="h-4 w-4" />
@@ -182,7 +182,7 @@ export function Navigation() {
                   size="icon"
                   aria-expanded={menuOpen}
                   aria-label="Toggle mobile navigation"
-                  className="premium-border min-h-11 min-w-11 rounded-full border border-[var(--border)] text-[var(--text)] md:hidden"
+                  className="min-h-11 min-w-11 rounded-lg border border-[var(--border)] text-[var(--text)] md:hidden"
                 >
                   {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                 </Button>
@@ -192,7 +192,7 @@ export function Navigation() {
                 className="w-[min(20rem,calc(100vw-2rem))] border-l border-[var(--border)] bg-[var(--bg)] p-6 text-[var(--text)]"
               >
                 <SheetHeader className="px-0 pb-2 pt-8">
-                  <SheetTitle className="text-left text-base font-semibold tracking-[0.04em] text-[var(--text)]">
+                  <SheetTitle className="text-left text-base font-semibold text-[var(--text)]">
                     Site navigation
                   </SheetTitle>
                   <SheetDescription className="text-left text-[var(--text-muted)]">
@@ -206,7 +206,7 @@ export function Navigation() {
                       href={`#${item.id}`}
                       aria-current={activeSection === item.id ? 'location' : undefined}
                       onClick={(event) => handleSectionLinkClick(event, item.id)}
-                      className={`flex min-h-11 items-center rounded-full px-3 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] active:text-[var(--accent)] ${
+                      className={`flex min-h-11 items-center rounded-md px-3 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] active:text-[var(--accent)] ${
                         activeSection === item.id
                           ? 'bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] text-[var(--text)]'
                           : ''
@@ -220,7 +220,7 @@ export function Navigation() {
                       href={site.resumeUrl}
                       download
                       onClick={() => setMenuOpen(false)}
-                      className="mint-cta premium-border mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-[filter,box-shadow] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)]"
+                      className="mint-cta mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)]"
                     >
                       Resume
                       <Download className="h-4 w-4" />

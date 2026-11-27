@@ -11,7 +11,7 @@ export function About() {
     <section id="about" className="py-[var(--section-space)]">
       <div className="mb-8 flex flex-col items-start gap-2">
         <span className="section-tag">01</span>
-        <h2 className="section-title font-semibold tracking-[-0.04em] text-[var(--text)]">
+        <h2 className="section-title font-semibold text-[var(--text)]">
           <Reveal variant="mask" as="span" underline>
             <span className="section-title-word section-title-keyword">About</span>
           </Reveal>
@@ -20,14 +20,14 @@ export function About() {
       <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <AboutParagraph text={aboutStatement} />
-          <div className="mt-6 flex flex-wrap gap-3 text-sm text-[var(--text-muted)]">
-            <span className="rounded-full border border-[var(--border)] px-3 py-1.5">
+          <div className="mt-6 flex flex-wrap gap-4 text-sm text-[var(--text-muted)]">
+            <span className="border-l border-[var(--border)] pl-3">
               Performance-first
             </span>
-            <span className="rounded-full border border-[var(--border)] px-3 py-1.5">
+            <span className="border-l border-[var(--border)] pl-3">
               Accessible interfaces
             </span>
-            <span className="rounded-full border border-[var(--border)] px-3 py-1.5">
+            <span className="border-l border-[var(--border)] pl-3">
               Pragmatic engineering
             </span>
           </div>
@@ -43,9 +43,9 @@ export function About() {
         {introStats.map(([label, value]) => (
           <div
             key={label}
-            className="premium-border premium-card rounded-2xl border border-[var(--border)] bg-[rgba(255,255,255,0.02)] p-4"
+            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4"
           >
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-[var(--text-muted)]">
+            <p className="text-xs text-[var(--text-muted)]">
               {label}
             </p>
             <p className="mt-2 text-lg font-medium text-[var(--text)]">{value}</p>

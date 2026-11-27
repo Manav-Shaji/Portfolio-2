@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Instrument_Serif, Inter, Geist_Mono } from 'next/font/google';
+import { Inter, Geist_Mono } from 'next/font/google';
 import { Toaster } from 'sonner';
 import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
@@ -14,14 +14,6 @@ const geistMono = Geist_Mono({
   subsets: ['latin'],
   display: 'swap',
   variable: '--font-mono',
-});
-
-const instrumentSerif = Instrument_Serif({
-  subsets: ['latin'],
-  weight: '400',
-  style: ['italic'],
-  display: 'swap',
-  variable: '--font-serif',
 });
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
@@ -76,7 +68,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html
       lang="en"
-      className={`${inter.variable} ${geistMono.variable} ${instrumentSerif.variable} dark`}
+      className={`${inter.variable} ${geistMono.variable} dark`}
       suppressHydrationWarning
     >
       <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased">

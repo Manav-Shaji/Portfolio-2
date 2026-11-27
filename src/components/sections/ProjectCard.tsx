@@ -17,8 +17,7 @@ const subscribeToMount = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 const placeholderStyle = {
-  background:
-    'radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--accent) 18%, var(--surface-raised)), var(--surface-raised) 72%)',
+  background: 'var(--surface-raised)',
 };
 
 function getInitials(name: string): string {
@@ -57,7 +56,7 @@ export function ProjectCard({ project }: Props) {
     <img
       src={project.image}
       alt={project.name}
-      className="h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none group-hover:scale-105 motion-reduce:group-hover:scale-100"
+      className="h-full w-full object-cover"
       onError={() => setImageFailed(true)}
     />
   ) : (
@@ -66,7 +65,7 @@ export function ProjectCard({ project }: Props) {
       className="flex h-full w-full items-center justify-center"
       style={placeholderStyle}
     >
-      <span className="font-mono text-4xl font-medium tracking-[-0.06em] text-[var(--accent)]">
+      <span className="font-mono text-4xl font-medium text-[var(--accent)]">
         {getInitials(project.name)}
       </span>
     </span>
@@ -76,7 +75,7 @@ export function ProjectCard({ project }: Props) {
     <article
       data-project-card
       data-has-link={project.href ? 'true' : 'false'}
-      className="premium-border premium-card project-card overflow-hidden rounded-[28px] border border-[var(--border)] bg-[color-mix(in_srgb,var(--bg)_98%,var(--surface)_2%)]"
+      className="project-card overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]"
     >
       <motion.button
         ref={triggerRef}
@@ -91,7 +90,7 @@ export function ProjectCard({ project }: Props) {
           {image}
         </span>
         <span className="block space-y-2 p-5 sm:p-6">
-          <span className="block font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+          <span className="block text-xs text-[var(--text-muted)]">
             {project.type}
           </span>
           <span className="block text-xl font-semibold tracking-tight text-[var(--text)]">
@@ -143,7 +142,7 @@ export function ProjectCard({ project }: Props) {
                   className="space-y-6"
                 >
                   <div className="space-y-2">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+                    <p className="text-xs text-[var(--text-muted)]">
                       {project.type}
                     </p>
                     <h3

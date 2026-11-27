@@ -1,13 +1,9 @@
 import { act, renderHook } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { useFinePointer } from './useFinePointer';
-import { useIsDesktop } from './useIsDesktop';
 import { usePrefersReducedMotion } from './usePrefersReducedMotion';
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
-const finePointerQuery = '(hover: hover) and (pointer: fine)';
-const desktopQuery = '(min-width: 1024px)';
 const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');
 
 type TestMediaQuery = {
@@ -59,14 +55,6 @@ function ReducedMotionProbe() {
   return <output>{String(usePrefersReducedMotion())}</output>;
 }
 
-function FinePointerProbe() {
-  return <output>{String(useFinePointer())}</output>;
-}
-
-function DesktopProbe() {
-  return <output>{String(useIsDesktop())}</output>;
-}
-
 afterEach(() => {
   if (originalMatchMedia) {
     Object.defineProperty(window, 'matchMedia', originalMatchMedia);
@@ -77,22 +65,16 @@ afterEach(() => {
 });
 
 describe('media query hooks', () => {
-  it('uses false server snapshots for reduced motion, fine pointer, and desktop', () => {
+  it('uses a false server snapshot for reduced motion', () => {
     installMediaQueries({
       [reducedMotionQuery]: true,
-      [finePointerQuery]: true,
-      [desktopQuery]: true,
     });
 
     expect(
       renderToString(
-        <div>
-          <ReducedMotionProbe />
-          <FinePointerProbe />
-          <DesktopProbe />
-        </div>,
+        <div><ReducedMotionProbe /></div>,
       ),
-    ).toBe('<div><output>false</output><output>false</output><output>false</output></div>');
+    ).toBe('<div><output>false</output></div>');
   });
 
   it('subscribes to reduced-motion preference changes', () => {
@@ -101,24 +83,6 @@ describe('media query hooks', () => {
 
     expect(result.current).toBe(false);
     act(() => queries.get(reducedMotionQuery)?.setMatches(true));
-    expect(result.current).toBe(true);
-  });
-
-  it('subscribes to fine-pointer capability changes', () => {
-    const queries = installMediaQueries({ [finePointerQuery]: false });
-    const { result } = renderHook(() => useFinePointer());
-
-    expect(result.current).toBe(false);
-    act(() => queries.get(finePointerQuery)?.setMatches(true));
-    expect(result.current).toBe(true);
-  });
-
-  it('subscribes to desktop breakpoint changes', () => {
-    const queries = installMediaQueries({ [desktopQuery]: false });
-    const { result } = renderHook(() => useIsDesktop());
-
-    expect(result.current).toBe(false);
-    act(() => queries.get(desktopQuery)?.setMatches(true));
     expect(result.current).toBe(true);
   });
 });

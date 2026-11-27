@@ -37,13 +37,13 @@ export function SkillsTabs() {
     >
       <TabsList
         aria-label="Skill areas"
-        className="h-auto min-h-11 w-full flex-wrap justify-start gap-1 rounded-full border border-[var(--border)] bg-[var(--surface)] p-1 sm:w-fit"
+        className="h-auto min-h-11 w-full flex-wrap justify-start gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1 sm:w-fit"
       >
         {skillGroups.map((group) => (
           <TabsTrigger
             key={group.title}
             value={group.title}
-            className="min-h-11 flex-none rounded-full border-0 px-4 text-[var(--text-muted)] hover:text-[var(--text)] data-active:bg-[var(--surface-raised)] data-active:text-[var(--text)] data-active:shadow-none focus-visible:border-[var(--accent)] focus-visible:ring-[var(--accent)]"
+            className="min-h-11 flex-none rounded-md border-0 px-4 text-[var(--text-muted)] hover:text-[var(--text)] data-active:border data-active:border-[var(--border)] data-active:bg-[var(--surface-raised)] data-active:text-[var(--text)] data-active:shadow-none focus-visible:border-[var(--accent)] focus-visible:ring-[var(--accent)]"
           >
             {getGroupIcon(group.icon)}
             {group.title}
@@ -64,7 +64,7 @@ export function SkillsTabs() {
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="premium-border premium-card flex min-h-14 items-center gap-3 rounded-2xl border border-[var(--border)] bg-[var(--surface)] px-4 py-3 text-sm text-[var(--text-muted)]"
+                  className="flex min-h-14 items-center gap-3 border-b border-[var(--border)] px-1 py-3 text-sm text-[var(--text-muted)]"
                 >
                   <span
                     aria-hidden="true"

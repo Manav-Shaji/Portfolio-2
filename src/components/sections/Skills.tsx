@@ -7,7 +7,7 @@ export function Skills() {
       <div className="mb-8 flex items-center gap-3">
         <h2
           aria-label="Skills"
-          className="section-title font-semibold tracking-[-0.04em] text-[var(--text)]"
+          className="section-title font-semibold text-[var(--text)]"
         >
           <Reveal variant="mask" as="span" underline>
             <span className="section-index" aria-hidden="true">

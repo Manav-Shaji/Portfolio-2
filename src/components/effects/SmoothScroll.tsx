@@ -11,43 +11,15 @@ export function SmoothScroll() {
   useEffect(() => {
     if (prefersReducedMotion) return;
 
-    let cancelled = false;
-    let lenis: Lenis | null = null;
-    let gsap: typeof import('gsap').default | null = null;
-    let scrollTrigger: typeof import('gsap/ScrollTrigger').ScrollTrigger | null = null;
-
-    const handleScroll = () => {
-      scrollTrigger?.update();
-      window.dispatchEvent(new Event('lenis-scroll'));
-    };
-    const raf = (time: number) => lenis?.raf(time * 1000);
-
-    void Promise.all([import('gsap'), import('gsap/ScrollTrigger')]).then(
-      ([gsapModule, scrollTriggerModule]) => {
-        if (cancelled) return;
-
-        gsap = gsapModule.default;
-        scrollTrigger = scrollTriggerModule.ScrollTrigger;
-        gsap.registerPlugin(scrollTrigger);
-        lenis = new Lenis({ autoRaf: false });
-        setLenisInstance(lenis);
-        lenis.on('scroll', handleScroll);
-        gsap.ticker.lagSmoothing(0);
-        gsap.ticker.add(raf);
-      },
-    );
+    const lenis = new Lenis({ autoRaf: true });
+    const handleScroll = () => window.dispatchEvent(new Event('lenis-scroll'));
+    setLenisInstance(lenis);
+    lenis.on('scroll', handleScroll);
 
     return () => {
-      cancelled = true;
-      if (lenis) {
-        setLenisInstance(null);
-        lenis.off('scroll', handleScroll);
-        lenis.destroy();
-      }
-      if (gsap) {
-        gsap.ticker.remove(raf);
-        gsap.ticker.lagSmoothing(500, 33);
-      }
+      setLenisInstance(null);
+      lenis.off('scroll', handleScroll);
+      lenis.destroy();
     };
   }, [prefersReducedMotion]);
 

@@ -16,8 +16,7 @@ const subscribeToMount = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
 const placeholderStyle = {
-  background:
-    'radial-gradient(circle at 35% 25%, color-mix(in srgb, var(--accent) 18%, var(--surface-raised)), var(--surface-raised) 72%)',
+  background: 'var(--surface-raised)',
 };
 
 export function ProfileCard({ image }: Props) {
@@ -46,7 +45,7 @@ export function ProfileCard({ image }: Props) {
       <img
         src={image}
         alt="Portrait of Manav Shaji"
-        className="h-full w-full object-cover transition-transform duration-500 motion-reduce:transition-none group-hover:scale-105 motion-reduce:group-hover:scale-100"
+        className="h-full w-full object-cover"
         onError={() => setImageFailed(true)}
       />
     ) : (
@@ -55,14 +54,14 @@ export function ProfileCard({ image }: Props) {
         className="flex h-full w-full items-center justify-center"
         style={placeholderStyle}
       >
-        <span className="font-mono text-6xl font-medium tracking-[-0.08em] text-[var(--accent)]">
+        <span className="font-mono text-6xl font-medium text-[var(--accent)]">
           MS
         </span>
       </span>
     );
 
   return (
-    <article className="premium-border premium-card relative overflow-hidden rounded-[28px] border border-[var(--border)] bg-[var(--surface)]">
+    <article className="relative overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)]">
       <motion.button
         ref={triggerRef}
         type="button"
@@ -75,18 +74,14 @@ export function ProfileCard({ image }: Props) {
         <span className="absolute inset-0 block bg-[var(--surface-raised)]">
           {portrait}
         </span>
-        <span
-          aria-hidden="true"
-          className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/25 to-transparent"
-        />
         <span className="absolute inset-x-0 bottom-0 flex flex-col items-start p-5 sm:p-6">
-          <span className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+          <span className="text-xs text-[var(--text-muted)]">
             {profile.role}
           </span>
           <span className="mt-2 text-2xl font-semibold tracking-tight text-[var(--text)]">
             {profile.name}
           </span>
-          <span className="mt-4 inline-flex min-h-11 items-center rounded-full border border-[var(--border)] bg-[var(--surface)]/80 px-4 text-sm text-[var(--text)]">
+          <span className="mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--text)]">
             Tap to read more
           </span>
         </span>
@@ -132,7 +127,7 @@ export function ProfileCard({ image }: Props) {
                   className="space-y-6"
                 >
                   <div className="space-y-2">
-                    <p className="font-mono text-xs uppercase tracking-[0.16em] text-[var(--accent)]">
+                    <p className="text-xs text-[var(--text-muted)]">
                       {profile.role}
                     </p>
                     <h3
@@ -172,7 +167,7 @@ export function ProfileCard({ image }: Props) {
                         key={label}
                         className="rounded-2xl border border-[var(--border)] bg-[var(--surface-raised)] p-3"
                       >
-                        <dt className="font-mono text-[0.65rem] uppercase tracking-[0.14em] text-[var(--text-muted)]">
+                        <dt className="text-xs text-[var(--text-muted)]">
                           {label}
                         </dt>
                         <dd className="mt-1 text-sm font-medium text-[var(--text)]">

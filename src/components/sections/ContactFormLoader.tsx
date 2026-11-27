@@ -12,7 +12,7 @@ function ContactFormPlaceholder() {
   return (
     <div
       aria-hidden="true"
-      className="premium-border premium-card rounded-[28px] border border-[var(--border)] bg-[rgba(255,255,255,0.02)]"
+      className="rounded-lg border border-[var(--border)] bg-[var(--surface)]"
     />
   );
 }

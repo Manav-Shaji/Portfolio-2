@@ -33,7 +33,7 @@ export function Footer() {
             >
               Back to top
               <span
-                className="transition-transform duration-200 group-hover:-translate-y-0.5 motion-reduce:transition-none"
+                className="transition-colors duration-200"
                 aria-hidden="true"
               >
                 ↑

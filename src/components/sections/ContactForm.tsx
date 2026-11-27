@@ -111,7 +111,7 @@ export function ContactForm() {
           setFeedbackMessage('');
         }
       }}
-      className="premium-border premium-card relative rounded-[28px] border border-[var(--border)] bg-[rgba(255,255,255,0.02)] p-6"
+      className="relative rounded-lg border border-[var(--border)] bg-[var(--surface)] p-6"
     >
       <input
         {...form.register('company_url')}
@@ -200,7 +200,7 @@ export function ContactForm() {
           type="submit"
           size="lg"
           disabled={form.formState.isSubmitting || submissionState === 'success'}
-          className="mint-cta premium-border min-h-11 justify-self-start rounded-full bg-[var(--accent)] px-5 py-3 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] hover:brightness-110 hover:shadow-[0_0_20px_rgba(126,240,192,0.2)] disabled:cursor-not-allowed disabled:opacity-70 md:col-span-2"
+          className="mint-cta min-h-11 justify-self-start rounded-lg bg-[var(--accent)] px-5 py-3 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-70 md:col-span-2"
         >
           {form.formState.isSubmitting
             ? 'Sending message…'

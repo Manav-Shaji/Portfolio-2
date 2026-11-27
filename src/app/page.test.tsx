@@ -13,6 +13,7 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
       'Reliable software.',
     );
+    expect(screen.queryByText('Skill group')).not.toBeInTheDocument();
     for (const id of ['about', 'work', 'skills', 'contact']) {
       expect(document.getElementById(id)).toBeInTheDocument();
     }

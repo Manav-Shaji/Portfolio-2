@@ -14,7 +14,7 @@ export function Work() {
       <div className="mb-10 flex items-center justify-between gap-4">
         <h2
           aria-label="Work"
-          className="section-title font-semibold tracking-[-0.04em] text-[var(--text)]"
+          className="section-title font-semibold text-[var(--text)]"
         >
           <Reveal variant="mask" as="span" underline>
             <span className="section-index" aria-hidden="true">

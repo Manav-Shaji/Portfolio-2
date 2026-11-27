@@ -1,21 +1,14 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { render, screen } from '@testing-library/react';
 import { Marquee } from './Marquee';
 
 describe('Marquee', () => {
-  it('exposes an accessible technology list and a pause/resume control', () => {
+  it('exposes a static accessible technology list', () => {
     render(<Marquee items={['React', 'TypeScript']} />);
 
     const technologyList = screen.getByRole('list', { name: 'Technology highlights' });
-    const pauseButton = screen.getByRole('button', { name: 'Pause technology ticker' });
 
     expect(technologyList).toHaveTextContent('React');
-    expect(pauseButton).toHaveAttribute('aria-pressed', 'false');
-
-    fireEvent.click(pauseButton);
-
-    expect(screen.getByRole('button', { name: 'Resume technology ticker' })).toHaveAttribute(
-      'aria-pressed',
-      'true',
-    );
+    expect(technologyList).toHaveTextContent('TypeScript');
+    expect(screen.queryByRole('button')).not.toBeInTheDocument();
   });
 });
