@@ -1,4 +1,8 @@
 /* Navigation */
+.mint-cta {
+  color: var(--primary-foreground);
+}
+
 .site-header {
   background: color-mix(in srgb, var(--bg) 94%, transparent);
   backdrop-filter: blur(12px);

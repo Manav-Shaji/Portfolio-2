@@ -51,7 +51,7 @@ describe('Navigation', () => {
   it('uses the visible brand text as the home link name', () => {
     renderNavigation();
 
-    expect(screen.getByRole('link', { name: 'MS Manav Shaji' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Manav Shaji' })).toBeInTheDocument();
   });
 
   it('renders the configured resume download link', () => {

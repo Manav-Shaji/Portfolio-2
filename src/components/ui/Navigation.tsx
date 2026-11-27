@@ -127,10 +127,9 @@ export function Navigation() {
             <a
               href="#home"
               className="flex items-center gap-2 text-left"
-              aria-label="MS Manav Shaji"
               onClick={(event) => handleSectionLinkClick(event, 'home')}
             >
-              <span className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] font-mono text-[0.75rem] font-medium text-[var(--text)]">
+              <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] font-mono text-[0.75rem] font-medium text-[var(--text)]">
                 MS
               </span>
               <span className="text-sm font-medium text-[var(--text)]">
