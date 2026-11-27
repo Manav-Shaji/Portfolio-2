@@ -20,5 +20,6 @@ describe('HomePage', () => {
       expect(document.getElementById(id)).toBeInTheDocument();
     }
     expect(screen.getByRole('navigation', { name: 'Footer navigation' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Back to top' })).toHaveAttribute('href', '#home');
   });
 });

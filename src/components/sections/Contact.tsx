@@ -1,4 +1,3 @@
-import { Reveal } from '@/components/effects/Reveal';
 import { ContactInfoCard } from './ContactInfoCard';
 import { ContactFormLoader } from './ContactFormLoader';
 
@@ -10,12 +9,10 @@ export function Contact() {
           aria-label="Contact"
           className="section-title font-semibold text-[var(--text)]"
         >
-          <Reveal variant="mask" as="span" underline>
-            <span className="section-index" aria-hidden="true">
-              04 —{' '}
-            </span>
-            <span className="section-title-word section-title-keyword">Contact</span>
-          </Reveal>
+          <span className="section-index" aria-hidden="true">
+            04 —{' '}
+          </span>
+          <span className="section-title-word">Contact</span>
         </h2>
       </div>
 

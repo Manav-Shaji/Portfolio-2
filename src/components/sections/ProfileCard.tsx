@@ -115,14 +115,10 @@ export function ProfileCard({ image }: Props) {
                 className="min-h-0 overflow-y-auto p-6 sm:p-8"
               >
                 <motion.div
-                  initial={{
-                    opacity: 0,
-                    y: prefersReducedMotion ? 0 : 16,
-                  }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{
                     duration: transitionDuration,
-                    delay: prefersReducedMotion ? 0 : 0.08,
                   }}
                   className="space-y-6"
                 >
@@ -182,7 +178,7 @@ export function ProfileCard({ image }: Props) {
                       <a
                         href={site.resumeUrl}
                         download
-                        className="inline-flex min-h-11 items-center rounded-full bg-[var(--accent)] px-4 text-sm font-medium text-[#050505] transition-colors hover:bg-[var(--accent-hover)] active:translate-y-px motion-reduce:active:translate-y-0"
+                        className="inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-[#050505] transition-colors hover:bg-[var(--accent-hover)]"
                       >
                         Download resume
                       </a>
@@ -211,7 +207,7 @@ export function ProfileCard({ image }: Props) {
                 type="button"
                 aria-label="Close profile details"
                 onClick={onClose}
-                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </button>

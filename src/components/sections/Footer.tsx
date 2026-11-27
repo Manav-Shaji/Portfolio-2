@@ -1,10 +1,9 @@
-import { Reveal } from '@/components/effects/Reveal';
 import { navItems } from '@/data/navigation';
 import { SocialLinks } from '@/components/ui/SocialLinks';
 
 export function Footer() {
   return (
-    <Reveal variant="fade" as="footer" className="border-t border-[var(--border)]">
+    <footer className="border-t border-[var(--border)]">
       <div className="mx-auto max-w-6xl px-4 py-8 md:px-6 md:py-7">
         <div className="flex flex-col items-center gap-4 md:grid md:grid-cols-[1fr_auto_1fr] md:items-center md:gap-0">
           <nav
@@ -42,6 +41,6 @@ export function Footer() {
           </div>
         </div>
       </div>
-    </Reveal>
+    </footer>
   );
 }

@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { ArrowDownToLine, Copy } from 'lucide-react';
 import { toast } from 'sonner';
-import { Reveal } from '@/components/effects/Reveal';
 import { site } from '@/data/site';
 
 const services = [
@@ -84,11 +83,7 @@ export function ContactInfoCard() {
       aria-label="Contact details"
       className="relative flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6"
     >
-      <Reveal
-        variant="stagger"
-        staggerDelay={0.04}
-        className="relative z-10 flex flex-1 flex-col"
-      >
+      <div className="relative z-10 flex flex-1 flex-col">
         <div>
           <h3 className="text-xl font-semibold leading-7 text-[var(--text)]">
             Let’s build something thoughtful.
@@ -121,7 +116,7 @@ export function ContactInfoCard() {
                 type="button"
                 aria-label="Copy email address"
                 onClick={handleCopyEmail}
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-full border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 motion-reduce:active:scale-100"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)]"
               >
                 <Copy aria-hidden="true" size={15} />
               </button>
@@ -179,7 +174,7 @@ export function ContactInfoCard() {
             </a>
           </div>
         )}
-      </Reveal>
+      </div>
     </article>
   );
 }

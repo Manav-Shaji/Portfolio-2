@@ -2,13 +2,11 @@
 
 import { zodResolver } from '@hookform/resolvers/zod';
 import { Send } from 'lucide-react';
-import { motion } from 'motion/react';
 import { useRef, useState, type FormEvent } from 'react';
 import { useForm } from 'react-hook-form';
 import { toast } from 'sonner';
 import { z } from 'zod';
 import { Button } from '@/components/primitives/button';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 import { CONTACT_LIMITS, contactSchema } from '@/lib/contact';
 import type { ContactFormValues } from '@/lib/contact';
 
@@ -19,21 +17,17 @@ const contactResponseSchema = z.object({
 type ValidationMessageProps = {
   id: string;
   message: string;
-  prefersReducedMotion: boolean;
 };
 
-function ValidationMessage({ id, message, prefersReducedMotion }: ValidationMessageProps) {
+function ValidationMessage({ id, message }: ValidationMessageProps) {
   return (
-    <motion.p
+    <p
       id={id}
       role="alert"
-      initial={prefersReducedMotion ? false : { opacity: 0, y: -4 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: prefersReducedMotion ? 0 : 0.18, ease: 'easeOut' }}
       className="mt-2 text-sm text-red-300"
     >
       {message}
-    </motion.p>
+    </p>
   );
 }
 
@@ -41,7 +35,6 @@ export function ContactForm() {
   const [submissionState, setSubmissionState] = useState<'idle' | 'success' | 'error'>('idle');
   const [feedbackMessage, setFeedbackMessage] = useState('');
   const submissionInProgress = useRef(false);
-  const prefersReducedMotion = usePrefersReducedMotion();
   const form = useForm<ContactFormValues>({
     resolver: zodResolver(contactSchema),
     defaultValues: { name: '', email: '', message: '', company_url: '' },
@@ -142,7 +135,6 @@ export function ContactForm() {
             <ValidationMessage
               id="name-error"
               message={form.formState.errors.name.message ?? ''}
-              prefersReducedMotion={prefersReducedMotion}
             />
           )}
         </div>
@@ -167,7 +159,6 @@ export function ContactForm() {
             <ValidationMessage
               id="email-error"
               message={form.formState.errors.email.message ?? ''}
-              prefersReducedMotion={prefersReducedMotion}
             />
           )}
         </div>
@@ -191,7 +182,6 @@ export function ContactForm() {
             <ValidationMessage
               id="message-error"
               message={form.formState.errors.message.message ?? ''}
-              prefersReducedMotion={prefersReducedMotion}
             />
           )}
         </div>
