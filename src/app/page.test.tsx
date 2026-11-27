@@ -11,8 +11,10 @@ describe('HomePage', () => {
     expect(skipLink).toHaveAttribute('href', '#home');
     expect(container.querySelector('div')?.firstElementChild).toBe(skipLink);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
-      'Reliable software.',
+      'Frontend and full-stack development',
     );
+    expect(screen.queryByText(/thoughtful digital experiences/i)).not.toBeInTheDocument();
+    expect(screen.queryByText('Reliable software')).not.toBeInTheDocument();
     expect(screen.queryByText('Skill group')).not.toBeInTheDocument();
     for (const id of ['about', 'work', 'skills', 'contact']) {
       expect(document.getElementById(id)).toBeInTheDocument();

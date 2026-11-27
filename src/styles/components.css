@@ -123,23 +123,99 @@
   border-top: 1px solid var(--border);
 }
 
-.hero-skill-row {
-  display: grid;
-  grid-template-columns: 32px minmax(120px, 0.8fr) 1.2fr;
-  gap: 16px;
-  align-items: start;
-  min-height: 72px;
+.hero-engineering-map {
+  border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
-  padding-block: 16px;
 }
 
-@media (max-width: 639px) {
-  .hero-skill-row {
-    grid-template-columns: 32px 1fr;
+.engineering-map-header,
+.engineering-map-row {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+}
+
+.engineering-map-header {
+  grid-template-columns: 1fr auto;
+  min-height: 44px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.engineering-map-row {
+  min-height: 80px;
+  border-bottom: 1px solid var(--border);
+}
+
+.engineering-map-row:last-child {
+  border-bottom: 0;
+}
+
+.engineering-map-index {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  border-right: 1px solid var(--border);
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.engineering-map-row > div {
+  padding: 16px;
+}
+
+.engineering-map-row p {
+  margin: 0 0 4px;
+  color: var(--text);
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.engineering-map-row div span {
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 12px;
+}
+
+.project-grid {
+  display: grid;
+  gap: 24px;
+}
+
+.project-card {
+  min-width: 0;
+  transition:
+    border-color 180ms ease,
+    background-color 180ms ease;
+}
+
+.project-card:hover {
+  border-color: color-mix(in srgb, var(--text-muted) 70%, var(--border));
+  background: var(--surface-raised);
+}
+
+.project-preview-placeholder {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background:
+    linear-gradient(var(--border), var(--border)) 24px 56px / calc(100% - 48px) 1px no-repeat,
+    var(--surface-raised);
+}
+
+@media (min-width: 768px) {
+  .project-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .hero-skill-row > div {
-    grid-column: 2;
+  .project-grid .project-card:first-child {
+    grid-column: 1 / -1;
+  }
+
+  .project-grid .project-card:first-child > button > span:first-child {
+    height: 280px;
   }
 }
 

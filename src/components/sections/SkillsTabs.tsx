@@ -2,7 +2,6 @@
 
 import { BriefcaseBusiness, Code2, MapPin } from 'lucide-react';
 import { useState } from 'react';
-import { motion } from 'motion/react';
 import {
   Tabs,
   TabsContent,
@@ -10,7 +9,6 @@ import {
   TabsTrigger,
 } from '@/components/primitives/tabs';
 import { skillGroups } from '@/data/skills';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 function getGroupIcon(icon: (typeof skillGroups)[number]['icon']) {
   switch (icon) {
@@ -27,8 +25,6 @@ function getGroupIcon(icon: (typeof skillGroups)[number]['icon']) {
 
 export function SkillsTabs() {
   const [selectedGroup, setSelectedGroup] = useState(skillGroups[0].title);
-  const prefersReducedMotion = usePrefersReducedMotion();
-
   return (
     <Tabs
       value={selectedGroup}
@@ -54,26 +50,23 @@ export function SkillsTabs() {
       {skillGroups.map((group) => (
         <TabsContent key={group.title} value={group.title}>
           {selectedGroup === group.title && (
-            <motion.ul
+            <ul
               aria-label={`${group.title} skills`}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: prefersReducedMotion ? 0 : 0.2, ease: 'easeOut' }}
-              className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+              className="grid border-t border-[var(--border)] sm:grid-cols-2"
             >
               {group.items.map((item) => (
                 <li
                   key={item}
-                  className="flex min-h-14 items-center gap-3 border-b border-[var(--border)] px-1 py-3 text-sm text-[var(--text-muted)]"
+                  className="flex min-h-14 items-center gap-3 border-b border-[var(--border)] px-0 py-4 text-sm text-[var(--text-muted)]"
                 >
                   <span
                     aria-hidden="true"
-                    className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-muted)]"
                   />
                   {item}
                 </li>
               ))}
-            </motion.ul>
+            </ul>
           )}
         </TabsContent>
       ))}

@@ -14,7 +14,8 @@ describe('ProjectCard', () => {
     const trigger = screen.getByRole('button', { name: /UrbanLedger/ });
     expect(trigger).toHaveAttribute('type', 'button');
     expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
-    expect(within(trigger).getByText('UR')).toBeInTheDocument();
+    expect(within(trigger).getByText('Project preview unavailable')).toBeInTheDocument();
+    expect(within(trigger).getAllByText('Finance dashboard')).not.toHaveLength(0);
     expect(screen.queryByRole('dialog')).not.toBeInTheDocument();
 
     fireEvent.click(trigger);
@@ -40,7 +41,7 @@ describe('ProjectCard', () => {
 
     fireEvent.error(screen.getByRole('img', { name: 'UrbanLedger' }));
 
-    expect(screen.getByText('UR')).toBeInTheDocument();
+    expect(screen.getByText('Project preview unavailable')).toBeInTheDocument();
   });
 
   it('closes the dialog on Escape and returns focus to the card', () => {

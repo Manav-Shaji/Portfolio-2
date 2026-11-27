@@ -1,4 +1,3 @@
-import { Reveal } from '@/components/effects/Reveal';
 import { AboutParagraph } from './AboutParagraph';
 import { ProfileCard } from './ProfileCard';
 import { aboutStatement, introStats } from '@/data/site';
@@ -9,18 +8,16 @@ export function About() {
 
   return (
     <section id="about" className="py-[var(--section-space)]">
-      <div className="mb-8 flex flex-col items-start gap-2">
+      <div className="mb-10 flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
         <span className="section-tag">01</span>
         <h2 className="section-title font-semibold text-[var(--text)]">
-          <Reveal variant="mask" as="span" underline>
-            <span className="section-title-word section-title-keyword">About</span>
-          </Reveal>
+          <span className="section-title-word">About</span>
         </h2>
       </div>
-      <div className="grid gap-10 md:grid-cols-[1.1fr_0.9fr]">
+      <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr]">
         <div>
           <AboutParagraph text={aboutStatement} />
-          <div className="mt-6 flex flex-wrap gap-4 text-sm text-[var(--text-muted)]">
+          <div className="mt-8 flex flex-wrap gap-4 border-t border-[var(--border)] pt-4 text-sm text-[var(--text-muted)]">
             <span className="border-l border-[var(--border)] pl-3">
               Performance-first
             </span>
@@ -36,22 +33,14 @@ export function About() {
         <ProfileCard image={profileImage} />
       </div>
 
-      <Reveal
-        variant="stagger"
-        className="gradient-divider mt-8 grid gap-4 pt-6 sm:grid-cols-3"
-      >
+      <dl className="mt-12 grid border-y border-[var(--border)] sm:grid-cols-3" aria-label="Profile statistics">
         {introStats.map(([label, value]) => (
-          <div
-            key={label}
-            className="rounded-lg border border-[var(--border)] bg-[var(--surface)] p-4"
-          >
-            <p className="text-xs text-[var(--text-muted)]">
-              {label}
-            </p>
-            <p className="mt-2 text-lg font-medium text-[var(--text)]">{value}</p>
+          <div key={label} className="border-b border-[var(--border)] px-0 py-5 sm:border-b-0 sm:border-r sm:px-6 sm:first:pl-0 sm:last:border-r-0 sm:last:pr-0">
+            <dt className="text-xs text-[var(--text-muted)]">{label}</dt>
+            <dd className="mt-2 text-lg font-medium text-[var(--text)]">{value}</dd>
           </div>
         ))}
-      </Reveal>
+      </dl>
     </section>
   );
 }

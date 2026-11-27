@@ -15,18 +15,16 @@ export function Hero() {
               Available for frontend &amp; full-stack roles
             </p>
 
-            <h1 className="hero-heading max-w-[26ch] font-semibold text-[var(--text)]">
-              <span className="hero-word block">
-                I build thoughtful digital experiences for people and products.
-              </span>
-              <span className="hero-word hero-accent block">Reliable software.</span>
+            <h1 className="hero-heading max-w-[18ch] font-semibold text-[var(--text)]">
+              Frontend and full-stack development
+              <span className="hero-accent block">for responsive web products</span>
             </h1>
           </div>
 
           <div className="max-w-[56ch]">
             <p className="mt-2 text-lg leading-8 text-[var(--text-muted)] md:text-xl">
-              I’m Manav Shaji, a 2026 MCA graduate focused on creating clean interfaces, scalable
-              products, and reliable engineering systems.
+              I’m Manav Shaji, a 2026 MCA graduate building responsive interfaces and end-to-end
+              web applications.
             </p>
 
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">

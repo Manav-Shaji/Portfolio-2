@@ -1,32 +1,35 @@
-import { skillGroups } from '@/data/skills';
-
 export function HeroVisual() {
   return (
     <div
-      role="img"
-      aria-label={`Skill groups: ${skillGroups.map((group) => group.title).join(', ')}.`}
-      className="hero-skill-stack w-full lg:max-w-[24rem] lg:justify-self-end"
+      role="group"
+      aria-label="Frontend, application, and data technologies"
+      className="hero-engineering-map w-full lg:max-w-[24rem] lg:justify-self-end"
     >
-      {skillGroups.map((group, index) => (
-        <div
-          key={group.title}
-          className="hero-skill-row"
-        >
-          <span className="font-mono text-xs tabular-nums text-[var(--text-muted)]">
-            0{index + 1}
-          </span>
-          <span className="text-base font-medium text-[var(--text)]">
-            {group.title}
-          </span>
-          <div className="flex flex-wrap gap-x-3 gap-y-1">
-            {group.items.slice(0, 3).map((item) => (
-              <span key={item} className="text-xs text-[var(--text-muted)]">
-                {item}
-              </span>
-            ))}
-          </div>
+      <div className="engineering-map-header">
+        <span>Development map</span>
+        <span className="font-mono tabular-nums">01—03</span>
+      </div>
+      <div className="engineering-map-row">
+        <span className="engineering-map-index">01</span>
+        <div>
+          <p>Interface</p>
+          <span>React · Next.js · TypeScript</span>
         </div>
-      ))}
+      </div>
+      <div className="engineering-map-row">
+        <span className="engineering-map-index">02</span>
+        <div>
+          <p>Application</p>
+          <span>Node.js · REST APIs · Motion</span>
+        </div>
+      </div>
+      <div className="engineering-map-row">
+        <span className="engineering-map-index">03</span>
+        <div>
+          <p>Data</p>
+          <span>PostgreSQL · Supabase · Python</span>
+        </div>
+      </div>
     </div>
   );
 }

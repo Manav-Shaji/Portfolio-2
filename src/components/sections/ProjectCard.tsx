@@ -20,17 +20,6 @@ const placeholderStyle = {
   background: 'var(--surface-raised)',
 };
 
-function getInitials(name: string): string {
-  const words = name.trim().split(/\s+/);
-  return words.length > 1
-    ? words
-        .slice(0, 2)
-        .map((word) => word[0])
-        .join('')
-        .toUpperCase()
-    : name.slice(0, 2).toUpperCase();
-}
-
 export function ProjectCard({ project }: Props) {
   const [isOpen, setIsOpen] = useState(false);
   const [imageFailed, setImageFailed] = useState(false);
@@ -60,13 +49,16 @@ export function ProjectCard({ project }: Props) {
       onError={() => setImageFailed(true)}
     />
   ) : (
-    <span
-      aria-hidden="true"
-      className="flex h-full w-full items-center justify-center"
-      style={placeholderStyle}
-    >
-      <span className="font-mono text-4xl font-medium text-[var(--accent)]">
-        {getInitials(project.name)}
+    <span className="project-preview-placeholder flex h-full w-full flex-col justify-between p-5" style={placeholderStyle}>
+      <span className="flex items-center justify-between border-b border-[var(--border)] pb-3 text-xs text-[var(--text-muted)]">
+        <span>{project.type}</span>
+        <span className="font-mono tabular-nums">Preview</span>
+      </span>
+      <span className="block">
+        <span className="block text-lg font-medium text-[var(--text)]">{project.name}</span>
+        <span className="mt-2 block text-sm text-[var(--text-muted)]">
+          Project preview unavailable
+        </span>
       </span>
     </span>
   );
@@ -119,7 +111,7 @@ export function ProjectCard({ project }: Props) {
               tabIndex={-1}
               layoutId={layoutId}
               transition={{ duration: transitionDuration, ease: 'easeOut' }}
-              className="relative grid h-[min(85dvh,48rem)] w-full max-w-5xl grid-rows-[12rem_minmax(0,1fr)] overflow-hidden rounded-[28px] border border-[var(--border)] bg-[var(--surface)] shadow-2xl md:grid-cols-2 md:grid-rows-1"
+              className="relative grid h-[min(85dvh,48rem)] w-full max-w-5xl grid-rows-[12rem_minmax(0,1fr)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] md:grid-cols-2 md:grid-rows-1"
             >
               <span className="block min-h-0 overflow-hidden bg-[var(--surface-raised)]">
                 {image}
@@ -130,14 +122,10 @@ export function ProjectCard({ project }: Props) {
                 className="min-h-0 overflow-y-auto p-6 sm:p-8"
               >
                 <motion.div
-                  initial={{
-                    opacity: 0,
-                    y: prefersReducedMotion ? 0 : 16,
-                  }}
-                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
                   transition={{
                     duration: transitionDuration,
-                    delay: prefersReducedMotion ? 0 : 0.08,
                   }}
                   className="space-y-6"
                 >
@@ -193,7 +181,7 @@ export function ProjectCard({ project }: Props) {
                 type="button"
                 aria-label="Close project details"
                 onClick={onClose}
-                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-full border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] active:scale-95 motion-reduce:active:scale-100 focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </button>
