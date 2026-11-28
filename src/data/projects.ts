@@ -30,3 +30,24 @@ export const projects: readonly Project[] = [
     stack: ['Next.js', 'Content model', 'Motion', 'SEO'],
   },
 ];
+
+export const miniProjects: readonly Project[] = [
+  {
+    name: 'Demo Task Tracker',
+    type: 'Demo project',
+    summary: 'Temporary demo content. Replace this entry with your own project details.',
+    stack: [],
+  },
+  {
+    name: 'Demo Weather Dashboard',
+    type: 'Demo project',
+    summary: 'Temporary demo content. Replace this entry with your own project details.',
+    stack: [],
+  },
+  {
+    name: 'Demo Recipe Finder',
+    type: 'Demo project',
+    summary: 'Temporary demo content. Replace this entry with your own project details.',
+    stack: [],
+  },
+];

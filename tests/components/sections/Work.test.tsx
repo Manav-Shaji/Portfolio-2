@@ -21,8 +21,19 @@ describe('Work', () => {
     fireEvent.mouseDown(miniTab, { button: 0, ctrlKey: false });
     expect(miniTab).toHaveAttribute('aria-selected', 'true');
     activePanel = screen.getByRole('tabpanel');
-    expect(within(activePanel).getByText('Mini projects will be added here')).toBeInTheDocument();
-    expect(within(activePanel).queryByRole('article')).not.toBeInTheDocument();
+    const demoProjectNames = [
+      'Demo Task Tracker',
+      'Demo Weather Dashboard',
+      'Demo Recipe Finder',
+    ];
+    expect(within(activePanel).getAllByRole('article')).toHaveLength(demoProjectNames.length);
+    for (const name of demoProjectNames) {
+      expect(
+        within(activePanel).getByRole('button', {
+          name: `Open project details for ${name}`,
+        }),
+      ).toBeInTheDocument();
+    }
 
     fireEvent.keyDown(miniTab, { key: 'ArrowLeft' });
     await waitFor(() => expect(mainTab).toHaveFocus());

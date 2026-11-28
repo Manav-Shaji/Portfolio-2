@@ -1,13 +1,19 @@
-import { projects } from '@/data/projects';
+import { miniProjects, projects } from '@/data/projects';
+import type { Project } from '@/data/projects';
 import { getProjectImage } from '@/lib/projectImages';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/primitives/tabs';
 import { ProjectCard } from './ProjectCard';
 
-export function Work() {
-  const projectCards = projects.map((project) => ({
+function getProjectCards(items: readonly Project[]) {
+  return items.map((project) => ({
     ...project,
     image: project.image ?? getProjectImage(project.name) ?? undefined,
   }));
+}
+
+export function Work() {
+  const projectCards = getProjectCards(projects);
+  const miniProjectCards = getProjectCards(miniProjects);
 
   return (
     <section id="work" className="py-[var(--section-space)]">
@@ -52,9 +58,17 @@ export function Work() {
         </TabsContent>
 
         <TabsContent value="mini">
-          <p className="border-t border-[var(--border)] pt-6 text-sm text-[var(--text-muted)]">
-            Mini projects will be added here
-          </p>
+          {miniProjectCards.length > 0 ? (
+            <div className="project-grid">
+              {miniProjectCards.map((project) => (
+                <ProjectCard key={project.name} project={project} />
+              ))}
+            </div>
+          ) : (
+            <p className="border-t border-[var(--border)] pt-6 text-sm text-[var(--text-muted)]">
+              Mini projects will be added here
+            </p>
+          )}
         </TabsContent>
       </Tabs>
     </section>
