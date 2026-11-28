@@ -22,12 +22,7 @@ export function Hero() {
           </div>
 
           <div className="max-w-[56ch]">
-            <p className="mt-2 text-lg leading-8 text-[var(--text-muted)] md:text-xl">
-              I’m Manav Shaji, a 2026 MCA graduate building responsive interfaces and end-to-end
-              web applications.
-            </p>
-
-            <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
                 href="#work"
                 className="mint-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)] active:bg-[var(--accent)]"
