@@ -80,7 +80,7 @@ src/
 ├── components/
 │   ├── effects/   # Smooth scrolling and page progress
 │   ├── primitives/ # Shared accessible UI primitives
-│   ├── sections/  # Portfolio sections and component tests
+│   ├── sections/  # Portfolio sections
 │   └── ui/        # Navigation, theme control, and shared UI
 ├── data/          # Portfolio content
 ├── hooks/         # Media and motion-preference hooks
