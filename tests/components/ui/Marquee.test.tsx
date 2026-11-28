@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { Marquee } from './Marquee';
+import { Marquee } from '@/components/ui/Marquee';
 
 describe('Marquee', () => {
   it('exposes a static accessible technology list', () => {

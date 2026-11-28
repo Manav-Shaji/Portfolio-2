@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { ThemePreferenceControl } from './ThemePreferenceControl';
-import { ThemeProvider } from './ThemeProvider';
+import { ThemePreferenceControl } from '@/components/ui/ThemePreferenceControl';
+import { ThemeProvider } from '@/components/ui/ThemeProvider';
 
 const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');
 let systemPrefersDark = false;

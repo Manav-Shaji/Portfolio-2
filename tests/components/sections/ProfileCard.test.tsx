@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { aboutStatement, focusPoints, introStats, profile, site } from '@/data/site';
-import { ProfileCard } from './ProfileCard';
+import { ProfileCard } from '@/components/sections/ProfileCard';
 
 describe('ProfileCard', () => {
   it('opens the profile and shows the available profile information', () => {

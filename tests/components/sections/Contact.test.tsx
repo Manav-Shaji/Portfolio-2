@@ -2,9 +2,9 @@ import { act, fireEvent, render, screen, waitFor, within } from '@testing-librar
 import { afterEach, beforeEach, vi } from 'vitest';
 import { toast } from 'sonner';
 import { site } from '@/data/site';
-import { Contact } from './Contact';
-import { ContactForm } from './ContactForm';
-import { ContactFormLoader } from './ContactFormLoader';
+import { Contact } from '@/components/sections/Contact';
+import { ContactForm } from '@/components/sections/ContactForm';
+import { ContactFormLoader } from '@/components/sections/ContactFormLoader';
 
 vi.mock('sonner', () => ({
   toast: {

@@ -86,4 +86,10 @@ src/
 ├── hooks/         # Media and motion-preference hooks
 ├── lib/           # Contact, metadata, theme, and asset helpers
 └── styles/        # Design tokens and global/component styles
+tests/
+├── app/           # Page tests
+├── components/    # React section and UI tests
+└── hooks/         # Hook tests
 ```
+
+React component and hook tests live in `tests/`; API and utility `.test.ts` files remain beside their implementations.

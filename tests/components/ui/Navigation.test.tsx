@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
-import { Navigation } from './Navigation';
-import { ThemeProvider } from './ThemeProvider';
+import { Navigation } from '@/components/ui/Navigation';
+import { ThemeProvider } from '@/components/ui/ThemeProvider';
 
 const originalScrollIntoView = Element.prototype.scrollIntoView;
 

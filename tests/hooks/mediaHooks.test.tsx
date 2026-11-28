@@ -1,7 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 import { renderToString } from 'react-dom/server';
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { usePrefersReducedMotion } from './usePrefersReducedMotion';
+import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
 
 const reducedMotionQuery = '(prefers-reduced-motion: reduce)';
 const originalMatchMedia = Object.getOwnPropertyDescriptor(window, 'matchMedia');

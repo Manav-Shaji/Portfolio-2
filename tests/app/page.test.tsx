@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
-import HomePage from './page';
+import HomePage from '../../src/app/page';
 
 describe('HomePage', () => {
   it('composes the portfolio sections and primary navigation', () => {

@@ -1,5 +1,5 @@
 import { render, screen } from '@testing-library/react';
-import { SocialLinks } from './SocialLinks';
+import { SocialLinks } from '@/components/ui/SocialLinks';
 
 describe('SocialLinks', () => {
   it('protects external social links with explicit new-tab attributes', () => {

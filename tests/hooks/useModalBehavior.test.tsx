@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { useRef } from 'react';
 import Lenis from 'lenis';
 import { setLenisInstance } from '@/lib/scroll';
-import { useModalBehavior } from './useModalBehavior';
+import { useModalBehavior } from '@/hooks/useModalBehavior';
 
 class MockResizeObserver implements ResizeObserver {
   observe() {}

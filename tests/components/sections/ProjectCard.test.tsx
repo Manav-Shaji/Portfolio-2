@@ -5,7 +5,7 @@ import {
   within,
 } from '@testing-library/react';
 import { projects } from '@/data/projects';
-import { ProjectCard } from './ProjectCard';
+import { ProjectCard } from '@/components/sections/ProjectCard';
 
 describe('ProjectCard', () => {
   it('uses a concise project-specific name for every dialog trigger', () => {

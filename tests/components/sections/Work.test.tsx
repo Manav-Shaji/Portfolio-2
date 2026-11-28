@@ -1,6 +1,6 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { projects } from '@/data/projects';
-import { Work } from './Work';
+import { Work } from '@/components/sections/Work';
 
 describe('Work', () => {
   it('switches between main and mini projects with mouse and keyboard', async () => {

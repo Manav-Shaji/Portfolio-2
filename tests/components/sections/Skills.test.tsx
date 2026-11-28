@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { Skills } from './Skills';
+import { Skills } from '@/components/sections/Skills';
 
 describe('Skills', () => {
   it('switches skill groups with arrow keys and exposes only the selected group', async () => {
