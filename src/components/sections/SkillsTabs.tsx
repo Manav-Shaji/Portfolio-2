@@ -1,6 +1,6 @@
 'use client';
 
-import { BriefcaseBusiness, Code2, MapPin } from 'lucide-react';
+import { BriefcaseBusiness, Code2, Workflow } from 'lucide-react';
 import { useState } from 'react';
 import {
   Tabs,
@@ -17,7 +17,7 @@ function getGroupIcon(icon: (typeof skillGroups)[number]['icon']) {
     case 'backend':
       return <BriefcaseBusiness aria-hidden="true" className="h-4 w-4" />;
     case 'product':
-      return <MapPin aria-hidden="true" className="h-4 w-4" />;
+      return <Workflow aria-hidden="true" className="h-4 w-4" />;
     default:
       return null;
   }
@@ -39,7 +39,7 @@ export function SkillsTabs() {
           <TabsTrigger
             key={group.title}
             value={group.title}
-            className="min-h-11 flex-none rounded-md border-0 px-4 text-[var(--text-muted)] hover:text-[var(--text)] data-active:border data-active:border-[var(--border)] data-active:bg-[var(--surface-raised)] data-active:text-[var(--text)] data-active:shadow-none focus-visible:border-[var(--accent)] focus-visible:ring-[var(--accent)]"
+            className="min-h-11 flex-none rounded border-0 px-4 text-[var(--text-muted)] hover:text-[var(--text)] data-active:border data-active:border-[var(--border)] data-active:bg-[var(--surface-raised)] data-active:text-[var(--text)] data-active:shadow-none focus-visible:border-[var(--text-muted)] focus-visible:ring-2 focus-visible:ring-[var(--text-muted)] focus-visible:outline-transparent!"
           >
             {getGroupIcon(group.icon)}
             {group.title}

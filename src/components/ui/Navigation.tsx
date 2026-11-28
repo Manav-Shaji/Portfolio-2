@@ -12,6 +12,7 @@ import {
   SheetTitle,
   SheetTrigger,
 } from '@/components/primitives/sheet';
+import { ThemePreferenceControl } from '@/components/ui/ThemePreferenceControl';
 import { navItems } from '@/data/navigation';
 import { site } from '@/data/site';
 import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
@@ -144,13 +145,13 @@ export function Navigation() {
                   href={`#${item.id}`}
                   aria-current={activeSection === item.id ? 'location' : undefined}
                   onClick={(event) => handleSectionLinkClick(event, item.id)}
-                  className={`group relative inline-flex min-h-11 items-center text-sm text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text)] active:text-[var(--accent)] ${
+                  className={`group relative inline-flex min-h-11 items-center text-sm text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text)] active:text-[var(--accent-foreground)] ${
                     activeSection === item.id ? 'text-[var(--text)]' : ''
                   }`}
                 >
                   {item.label}
                   <span
-                    className={`absolute -bottom-2 left-0 h-px w-full origin-center bg-[var(--accent)] transition-[transform,opacity] duration-200 motion-reduce:transition-none ${
+                    className={`absolute -bottom-2 left-0 h-px w-full origin-center bg-[var(--accent-foreground)] transition-[transform,opacity] duration-200 motion-reduce:transition-none ${
                       activeSection === item.id
                         ? 'scale-x-100 opacity-100'
                         : 'scale-x-0 opacity-0 group-hover:scale-x-100 group-hover:opacity-100 group-focus-visible:scale-x-100 group-focus-visible:opacity-100'
@@ -161,11 +162,12 @@ export function Navigation() {
             </div>
 
             <div className="hidden items-center gap-3 md:flex">
+              <ThemePreferenceControl />
               {site.resumeUrl !== null && (
                 <a
                   href={site.resumeUrl}
                   download
-                  className="mint-cta inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] active:bg-[var(--accent)]"
+                  className="mint-cta inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)] active:bg-[var(--accent)]"
                 >
                   Resume
                   <Download className="h-4 w-4" />
@@ -181,7 +183,7 @@ export function Navigation() {
                   size="icon"
                   aria-expanded={menuOpen}
                   aria-label="Toggle mobile navigation"
-                  className="min-h-11 min-w-11 rounded-lg border border-[var(--border)] text-[var(--text)] md:hidden"
+                  className="min-h-11 min-w-11 rounded-lg border border-[var(--border-control)] text-[var(--text)] md:hidden"
                 >
                   {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
                 </Button>
@@ -205,9 +207,9 @@ export function Navigation() {
                       href={`#${item.id}`}
                       aria-current={activeSection === item.id ? 'location' : undefined}
                       onClick={(event) => handleSectionLinkClick(event, item.id)}
-                      className={`flex min-h-11 items-center rounded-md px-3 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] active:text-[var(--accent)] ${
+                      className={`flex min-h-11 items-center rounded-md px-3 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] active:text-[var(--accent-foreground)] ${
                         activeSection === item.id
-                          ? 'bg-[color-mix(in_srgb,var(--accent)_8%,transparent)] text-[var(--text)]'
+                          ? 'bg-[color-mix(in_srgb,var(--accent-foreground)_8%,transparent)] text-[var(--text)]'
                           : ''
                       }`}
                     >
@@ -219,12 +221,16 @@ export function Navigation() {
                       href={site.resumeUrl}
                       download
                       onClick={() => setMenuOpen(false)}
-                      className="mint-cta mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)]"
+                      className="mint-cta mt-2 inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 text-sm text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
                     >
                       Resume
                       <Download className="h-4 w-4" />
                     </a>
                   )}
+                  <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-4">
+                    <span className="text-sm text-[var(--text-muted)]">Theme</span>
+                    <ThemePreferenceControl />
+                  </div>
                 </nav>
               </SheetContent>
             </Sheet>

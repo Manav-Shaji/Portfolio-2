@@ -11,7 +11,7 @@ export function Hero() {
         <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-center">
           <div className="lg:col-span-2">
             <p className="section-tag mb-6 flex items-center gap-3 text-[var(--text-muted)]">
-              <span className="status-dot inline-flex h-2 w-2 rounded-full bg-[var(--accent)]" />
+              <span className="status-dot inline-flex h-2 w-2 rounded-full bg-[var(--accent-foreground)]" />
               Available for frontend &amp; full-stack roles
             </p>
 
@@ -30,7 +30,7 @@ export function Hero() {
             <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center">
               <a
                 href="#work"
-                className="mint-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] active:bg-[var(--accent)]"
+                className="mint-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)] active:bg-[var(--accent)]"
               >
                 View projects
                 <ArrowUpRight className="h-4 w-4" />

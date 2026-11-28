@@ -24,7 +24,7 @@ function ValidationMessage({ id, message }: ValidationMessageProps) {
     <p
       id={id}
       role="alert"
-      className="mt-2 text-sm text-red-300"
+      className="mt-2 text-sm text-[var(--error-foreground)]"
     >
       {message}
     </p>
@@ -128,7 +128,7 @@ export function ContactForm() {
             aria-required="true"
             aria-invalid={Boolean(form.formState.errors.name)}
             aria-describedby={form.formState.errors.name ? 'name-error' : undefined}
-            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--accent-foreground)]/40"
             placeholder="Your name"
           />
           {form.formState.errors.name && (
@@ -152,7 +152,7 @@ export function ContactForm() {
             aria-required="true"
             aria-invalid={Boolean(form.formState.errors.email)}
             aria-describedby={form.formState.errors.email ? 'email-error' : undefined}
-            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--accent-foreground)]/40"
             placeholder="you@example.com"
           />
           {form.formState.errors.email && (
@@ -175,7 +175,7 @@ export function ContactForm() {
             aria-required="true"
             aria-invalid={Boolean(form.formState.errors.message)}
             aria-describedby={form.formState.errors.message ? 'message-error' : undefined}
-            className="w-full rounded-2xl border border-[var(--border)] bg-[rgba(5,5,5,0.72)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus-visible:ring-2 focus-visible:ring-[var(--accent)]/40"
+            className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--accent-foreground)]/40"
             placeholder="Share a little about the role, product, or problem."
           />
           {form.formState.errors.message && (
@@ -190,7 +190,7 @@ export function ContactForm() {
           type="submit"
           size="lg"
           disabled={form.formState.isSubmitting || submissionState === 'success'}
-          className="mint-cta min-h-11 justify-self-start rounded-lg bg-[var(--accent)] px-5 py-3 text-sm text-[#050505] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-70 md:col-span-2"
+          className="mint-cta min-h-11 justify-self-start rounded-lg bg-[var(--accent)] px-5 py-3 text-sm text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)] disabled:cursor-not-allowed disabled:opacity-70 md:col-span-2"
         >
           {form.formState.isSubmitting
             ? 'Sending message…'
@@ -207,7 +207,9 @@ export function ContactForm() {
           aria-live="polite"
           aria-atomic="true"
           className={`min-h-6 text-sm ${
-            submissionState === 'error' ? 'text-red-300' : 'text-[var(--text-muted)]'
+            submissionState === 'error'
+              ? 'text-[var(--error-foreground)]'
+              : 'text-[var(--text-muted)]'
           } md:col-span-2`}
         >
           {form.formState.isSubmitting ? 'Sending your message…' : feedbackMessage}

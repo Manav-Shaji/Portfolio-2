@@ -1,7 +1,9 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Geist_Mono } from 'next/font/google';
-import { Toaster } from 'sonner';
 import { Analytics } from '@vercel/analytics/next';
+import { getMetadataBase } from '@/lib/metadata';
+import { THEME_PREFERENCE_STORAGE_KEY } from '@/lib/theme';
+import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import './globals.css';
 
 const inter = Inter({
@@ -17,14 +19,37 @@ const geistMono = Geist_Mono({
 });
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
-const isLocalSiteUrl =
-  !configuredSiteUrl ||
-  ['localhost', '127.0.0.1', '::1'].includes(new URL(configuredSiteUrl).hostname);
-const metadataBase =
-  configuredSiteUrl && !isLocalSiteUrl ? new URL(configuredSiteUrl) : undefined;
+const metadataBase = getMetadataBase(configuredSiteUrl, process.env.NODE_ENV);
 const siteTitle = 'Manav Shaji | Full-Stack Developer';
 const siteDescription =
   'Developer portfolio for Manav Shaji, focusing on frontend and full-stack product engineering.';
+const themeInitializationScript = `(() => {
+  let preference = 'system';
+  try {
+    const stored = window.localStorage.getItem(${JSON.stringify(THEME_PREFERENCE_STORAGE_KEY)});
+    if (stored === 'light' || stored === 'dark' || stored === 'system') preference = stored;
+  } catch (error) {
+    console.warn('Unable to read the saved theme preference; using the system setting.', error);
+  }
+
+  let systemPrefersDark = true;
+  try {
+    systemPrefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  } catch (error) {
+    console.warn('Unable to read the system color preference; defaulting to dark.', error);
+  }
+
+  const resolvedTheme =
+    preference === 'system' ? (systemPrefersDark ? 'dark' : 'light') : preference;
+  const root = document.documentElement;
+  root.dataset.theme = resolvedTheme;
+  root.dataset.themePreference = preference;
+  root.classList.toggle('dark', resolvedTheme === 'dark');
+
+  const themeColor = document.querySelector('meta[name="theme-color"]');
+  const background = window.getComputedStyle(root).getPropertyValue('--bg').trim();
+  if (themeColor && background) themeColor.setAttribute('content', background);
+})();`;
 
 export const metadata: Metadata = {
   ...(metadataBase
@@ -62,6 +87,7 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: '#050505',
+  colorScheme: 'dark light',
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
@@ -69,11 +95,15 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html
       lang="en"
       className={`${inter.variable} ${geistMono.variable} dark`}
+      data-theme="dark"
+      data-theme-preference="system"
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+      </head>
       <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased">
-        {children}
-        <Toaster richColors position="top-right" />
+        <ThemeProvider>{children}</ThemeProvider>
         <Analytics />
       </body>
     </html>

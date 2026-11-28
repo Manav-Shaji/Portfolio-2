@@ -1,126 +1,89 @@
 # Manav Shaji — Portfolio
 
-A portfolio built with Next.js App Router, React, TypeScript, Tailwind CSS v4, GSAP and Lenis.
+The source for Manav Shaji’s frontend and full-stack developer portfolio. Built with Next.js App Router, React, TypeScript, and Tailwind CSS v4.
 
-## Setup
+## What’s inside
 
-Use Node.js with npm, then install dependencies and start the development server:
+- Portfolio sections for profile, work, skills, and contact.
+- A system-aware theme toggle with persistent light/dark selection.
+- Keyboard-accessible project details and tab navigation.
+- A validated contact form with optional Gmail SMTP delivery.
+- Responsive layouts and reduced-motion support.
+
+## Get started
+
+Requirements: Node.js and npm.
 
 ```bash
-npm install
+npm ci
 npm run dev
 ```
 
-Configure `.env` before running the app if you want contact-form delivery. Open [http://localhost:3000](http://localhost:3000). The site can run without Gmail credentials, but contact-form delivery remains unavailable until they are configured.
+Open [http://localhost:3000](http://localhost:3000). The site runs without email credentials; contact delivery is unavailable until SMTP variables are configured.
 
-## Scripts
+For local email delivery, copy `.env.example` to `.env` only if you do not already have a local `.env` file.
 
-| Command | Purpose |
+## Commands
+
+| Command | Description |
 | --- | --- |
 | `npm run dev` | Start the development server |
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
-| `npm test` | Run Vitest |
+| `npm test` | Run the Vitest suite |
 | `npm run test:watch` | Run Vitest in watch mode |
 
-## Contact email setup
+## Contact form and email
 
-The existing `/api/contact` route sends enquiries through Gmail SMTP using Nodemailer. Automated tests mock Nodemailer and never send email.
+The `/api/contact` route validates submissions and enforces a request-size limit, honeypot, rate limit, HTML escaping, and SMTP timeouts. Automated tests mock Nodemailer; they do not send email.
 
-### Create a Gmail App Password
+To enable delivery:
 
-1. Enable 2-Step Verification on the Google Account you intend to use for SMTP.
-2. Open **Google Account → Security → 2-Step Verification → App passwords** and create an app password.
-3. Use that app password only. Do not use your normal Gmail password or commit the app password.
+1. Enable 2-Step Verification on the Gmail account used to send messages.
+2. Create a Google App Password. Do not use the account’s regular password.
+3. Add the values below to `.env` for local development or the deployment environment for production.
 
-If App passwords are not available for the account, review Google's account or organization restrictions; do not substitute the normal account password.
-
-### Configure local development
-
-Create or update `.env` in the repository root with:
-
-```dotenv
-NEXT_PUBLIC_SITE_URL=http://localhost:3000
-GMAIL_USER=your-account@gmail.com
-GMAIL_APP_PASSWORD=<YOUR_GMAIL_APP_PASSWORD>
-CONTACT_EMAIL=your-recipient@example.com
-```
-
-Replace the sample addresses and password placeholder with your own values. `GMAIL_USER` must be the Gmail account that generated the App Password. `.env` is gitignored. Keep `GMAIL_APP_PASSWORD` server-side and never add a `NEXT_PUBLIC_` prefix to Gmail credentials. After editing the file, restart the Next.js development server, open [http://localhost:3000](http://localhost:3000), and submit a test enquiry. Confirm that it arrives at the configured recipient; then reply to the message and verify the reply is addressed to the visitor, whose address is set as `Reply-To`.
-
-The route validates input, enforces the hidden `company_url` honeypot and per-instance rate limit, limits request size, escapes HTML content, and uses SMTP connection/greeting/socket timeouts. Its errors do not reveal provider details or credentials.
-
-### Configure Vercel production variables
-
-In **Vercel → Portfolio-2 → Settings → Environment Variables**, add these values to the Production environment (and Preview/Development if needed):
-
-```dotenv
-NEXT_PUBLIC_SITE_URL=https://your-domain.example
-GMAIL_USER=your-account@gmail.com
-GMAIL_APP_PASSWORD=<YOUR_GMAIL_APP_PASSWORD>
-CONTACT_EMAIL=your-recipient@example.com
-```
-
-Replace the sample domain and email addresses with your production values. Save the variables and trigger a new deployment; changing environment variables does not update an already-built deployment. Do not paste the app password into source control, support messages, or client-side variables.
-
-### Troubleshooting
-
-- Check the Vercel function logs for the SMTP error code or timeout kind. The route does not log the message body, email addresses, or credentials.
-- Confirm `GMAIL_USER` is the account that generated the App Password, and that `GMAIL_APP_PASSWORD` is an App Password rather than the normal account password.
-- Confirm the App Password has no accidental truncation and the recipient is a valid address.
-- Check Gmail’s Sent folder, spam/junk, account security alerts, and Google Workspace/admin restrictions.
-- A `429` response means the per-instance rate limit was reached; wait for its window to pass. In-memory rate limiting is best-effort across multiple Vercel instances.
-- After changing Vercel variables, redeploy before retesting.
-
-## Environment variables
-
-| Variable | Required | Description |
+| Variable | Required | Purpose |
 | --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | No | Canonical site URL used for metadata (defaults to `http://localhost:3000`) |
-| `GMAIL_USER` | Yes, for delivery | Gmail SMTP account used as the From address; server-side only |
-| `GMAIL_APP_PASSWORD` | Yes, for delivery | Google App Password for SMTP authentication; never expose it to client code |
-| `CONTACT_EMAIL` | Yes, for delivery | Valid recipient inbox for portfolio messages |
+| `NEXT_PUBLIC_SITE_URL` | Production | Public site origin for canonical and social metadata. Use the deployed HTTPS origin in production; localhost is for local development. |
+| `GMAIL_USER` | Email delivery | Gmail account that created the App Password; used as the sender. |
+| `GMAIL_APP_PASSWORD` | Email delivery | Gmail App Password. Keep it server-side; never add a `NEXT_PUBLIC_` prefix. |
+| `CONTACT_EMAIL` | Email delivery | Recipient inbox for portfolio enquiries. |
 
-`.env` is gitignored; do not commit it or real credentials.
+Set `NEXT_PUBLIC_SITE_URL` before building for production. If deployment variables change, rebuild and redeploy. Keep `.env` and all credentials out of version control.
+
+### Rate-limit note
+
+The contact route currently keeps rate-limit counters in process memory. Limits are best-effort and are not shared across multiple server instances. In production, the route uses Vercel’s trusted client identity when available; missing identity falls back to a shared `unknown` bucket.
+
+### Troubleshooting delivery
+
+- Check the deployment’s function logs for the SMTP error code or timeout type. The route does not log message contents, email addresses, or credentials.
+- Verify that `GMAIL_USER` matches the account that created the App Password, and that the password was copied correctly.
+- Check Gmail’s Sent folder, spam, account security alerts, and any Google Workspace restrictions.
+- A `429` response means the rate limit was reached; wait for its window to pass.
+- Redeploy after changing production environment variables.
+
+## Update portfolio content
+
+- **Projects:** Edit [`src/data/projects.ts`](./src/data/projects.ts). Add a destination only when a real project URL is available; keep unavailable previews honest.
+- **Skills:** Edit [`src/data/skills.ts`](./src/data/skills.ts).
+- **Profile, email, social links, and resume URL:** Edit [`src/data/site.ts`](./src/data/site.ts).
+- **Resume file:** Replace [`public/Resume.pdf`](./public/Resume.pdf) and keep its filename capitalization in sync with `site.resumeUrl`. See [`public/README.md`](./public/README.md).
 
 ## Project structure
 
 ```text
 src/
-├── app/
-│   ├── api/contact/      # Contact form API route and tests
-│   ├── apple-icon.tsx
-│   ├── favicon.ico
-│   ├── globals.css
-│   ├── icon.svg
-│   ├── layout.tsx
-│   ├── opengraph-image.tsx
-│   ├── page.test.tsx
-│   └── page.tsx
+├── app/           # App Router, page metadata, and contact API
 ├── components/
-│   ├── effects/          # Background, cursor, scroll and reveal components
-│   ├── sections/         # Portfolio sections and their component tests
-│   └── ui/               # Navigation, command palette, socials and marquee
-├── data/                 # Site, navigation, project and skill data
-├── hooks/                # Media-query and motion-preference hooks
-├── lib/                  # Contact validation and Lenis access
-├── styles/               # Design tokens, base and component styles
-└── test/setup.ts         # Shared Vitest setup
-public/
-└── README.md             # Instructions for adding the downloadable resume
+│   ├── effects/   # Smooth scrolling and page progress
+│   ├── primitives/ # Shared accessible UI primitives
+│   ├── sections/  # Portfolio sections and component tests
+│   └── ui/        # Navigation, theme control, and shared UI
+├── data/          # Portfolio content
+├── hooks/         # Media and motion-preference hooks
+├── lib/           # Contact, metadata, theme, and asset helpers
+└── styles/        # Design tokens and global/component styles
 ```
-
-The contact email has one source of truth in [`src/data/site.ts`](./src/data/site.ts); contact links and related UI read it from there.
-
-## Adding a project
-
-Add one object to [`src/data/projects.ts`](./src/data/projects.ts) with `name`, `type`, `summary` and `stack`. Add `href` only when the project has a real destination; cards without one are not links.
-
-## Adding a skill
-
-Add a group or update its items in [`src/data/skills.ts`](./src/data/skills.ts). The Skills section renders the data from that file.
-
-## Resume
-
-Resume links point to the current `public/Resume.pdf` file via `site.resumeUrl` in [`src/data/site.ts`](./src/data/site.ts). The URL must match the filename's capitalization. See [`public/README.md`](./public/README.md) for details.

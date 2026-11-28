@@ -1,9 +1,14 @@
 import { render, screen } from '@testing-library/react';
+import { ThemeProvider } from '@/components/ui/ThemeProvider';
 import HomePage from './page';
 
 describe('HomePage', () => {
   it('composes the portfolio sections and primary navigation', () => {
-    const { container } = render(<HomePage />);
+    const { container } = render(
+      <ThemeProvider>
+        <HomePage />
+      </ThemeProvider>,
+    );
 
     const skipLink = screen.getByRole('link', { name: 'Skip to content' });
     expect(screen.getByRole('main')).toHaveAttribute('id', 'home');
@@ -22,4 +27,5 @@ describe('HomePage', () => {
     expect(screen.getByRole('navigation', { name: 'Footer navigation' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Back to top' })).toHaveAttribute('href', '#home');
   });
+
 });

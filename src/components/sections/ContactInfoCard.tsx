@@ -94,10 +94,10 @@ export function ContactInfoCard() {
           </p>
         </div>
 
-        <p className="mt-4 inline-flex w-fit items-center gap-2 border-l-2 border-[var(--accent)] pl-3 font-mono text-[12px] text-[var(--text-muted)] sm:text-[13px]">
+        <p className="mt-4 inline-flex w-fit items-center gap-2 border-l-2 border-[var(--accent-foreground)] pl-3 font-mono text-[12px] text-[var(--text-muted)] sm:text-[13px]">
           <span
             aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]"
+            className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-foreground)]"
           />
           Open to full-time roles · 2026
         </p>
@@ -108,7 +108,7 @@ export function ContactInfoCard() {
             <dd className="flex min-w-0 flex-wrap items-center justify-end gap-2">
               <a
                 href={`mailto:${site.email}`}
-                className="inline-flex min-h-11 min-w-0 items-center break-all text-right text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent)] active:text-[var(--accent)]"
+                className="inline-flex min-h-11 min-w-0 items-center break-all text-right text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent-foreground)] active:text-[var(--accent-foreground)]"
               >
                 {site.email}
               </a>
@@ -116,7 +116,7 @@ export function ContactInfoCard() {
                 type="button"
                 aria-label="Copy email address"
                 onClick={handleCopyEmail}
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] text-[var(--text-muted)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)]"
+                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-control)] text-[var(--text-muted)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)]"
               >
                 <Copy aria-hidden="true" size={15} />
               </button>
@@ -167,7 +167,7 @@ export function ContactInfoCard() {
             <a
               href={site.resumeUrl}
               download
-              className="mint-cta inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[#050505] transition-colors hover:bg-[var(--accent-hover)]"
+              className="mint-cta inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
             >
               Download resume
               <ArrowDownToLine aria-hidden="true" size={16} />

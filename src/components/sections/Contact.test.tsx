@@ -145,6 +145,9 @@ describe('Contact', () => {
       expect(screen.getByRole('status')).toHaveTextContent(
         'Could not send your message. Please try again.',
       );
+      expect(screen.getByRole('status')).toHaveClass(
+        'text-[var(--error-foreground)]',
+      );
     });
     expect(form.getByLabelText('Your name')).toHaveValue('Manav Shaji');
     expect(form.getByLabelText('Email address')).toHaveValue('manav@example.com');
@@ -184,6 +187,9 @@ describe('Contact', () => {
       expect(
         screen.getByText('Tell me a bit more about your project or role.'),
       ).toHaveAttribute('id', 'message-error');
+      expect(screen.getByText('Please enter your name.')).toHaveClass(
+        'text-[var(--error-foreground)]',
+      );
       expect(screen.getAllByRole('alert')).toHaveLength(3);
     });
   });
@@ -234,6 +240,10 @@ describe('Contact', () => {
       const { container } = render(<ContactFormLoader />);
 
       expect(screen.queryByRole('button', { name: 'Send message' })).not.toBeInTheDocument();
+      expect(container.firstElementChild?.firstElementChild).toHaveAttribute(
+        'aria-hidden',
+        'true',
+      );
 
       act(() => formObserver?.trigger(container.firstElementChild!));
 

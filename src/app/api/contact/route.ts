@@ -93,7 +93,19 @@ function isRateLimited(request: Request, now = Date.now()): boolean {
     lastRateLimitCleanupAt = now;
   }
 
-  const clientKey = request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  // Vercel overwrites forwarding headers and exposes the trusted client IP in
+  // x-vercel-forwarded-for. Outside a trusted Vercel deployment, fail closed
+  // to a shared unknown bucket rather than trusting caller-provided headers.
+  let clientKey = 'unknown';
+
+  if (process.env.VERCEL === '1') {
+    clientKey =
+      request.headers.get('x-vercel-forwarded-for')?.split(',')[0]?.trim() ||
+      'unknown';
+  } else if (process.env.NODE_ENV !== 'production') {
+    clientKey =
+      request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || 'unknown';
+  }
   const recentTimestamps = (requestTimestampsByClient.get(clientKey) ?? []).filter(
     (timestamp) => now - timestamp < RATE_LIMIT_WINDOW_MS,
   );

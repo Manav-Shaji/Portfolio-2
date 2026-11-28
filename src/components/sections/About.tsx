@@ -9,8 +9,10 @@ export function About() {
   return (
     <section id="about" className="py-[var(--section-space)]">
       <div className="mb-10 flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
-        <span className="section-tag">01</span>
         <h2 className="section-title font-semibold text-[var(--text)]">
+          <span className="section-index" aria-hidden="true">
+            01 —{' '}
+          </span>
           <span className="section-title-word">About</span>
         </h2>
       </div>

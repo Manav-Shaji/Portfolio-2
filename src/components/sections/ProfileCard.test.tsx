@@ -16,6 +16,8 @@ describe('ProfileCard', () => {
     fireEvent.click(trigger);
 
     const dialog = screen.getByRole('dialog');
+    expect(dialog).toHaveClass('rounded-lg');
+    expect(dialog).not.toHaveClass('shadow-2xl');
     expect(within(dialog).getByRole('heading', { level: 3, name: profile.name }))
       .toBeInTheDocument();
     expect(within(dialog).getByText(aboutStatement)).toBeInTheDocument();
@@ -27,8 +29,14 @@ describe('ProfileCard', () => {
       expect(within(dialog).getByText(value)).toBeInTheDocument();
     }
     for (const social of site.socials) {
-      expect(within(dialog).getByRole('link', { name: social.label }))
-        .toHaveAttribute('href', social.href);
+      const link = within(dialog).getByRole('link', { name: social.label });
+      expect(link).toHaveAttribute('href', social.href);
+      if (social.icon === 'mail') {
+        expect(link).not.toHaveAttribute('target');
+      } else {
+        expect(link).toHaveAttribute('target', '_blank');
+        expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      }
     }
     expect(within(dialog).getByRole('link', { name: 'Download resume' }))
       .toHaveAttribute('href', site.resumeUrl);

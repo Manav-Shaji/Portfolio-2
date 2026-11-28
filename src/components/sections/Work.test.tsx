@@ -1,8 +1,34 @@
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { projects } from '@/data/projects';
 import { Work } from './Work';
 
 describe('Work', () => {
+  it('switches between main and mini projects with mouse and keyboard', async () => {
+    render(<Work />);
+
+    const mainTab = screen.getByRole('tab', { name: 'Main Projects' });
+    const miniTab = screen.getByRole('tab', { name: 'Mini Projects' });
+
+    expect(mainTab).toHaveAttribute('aria-selected', 'true');
+    let activePanel = screen.getByRole('tabpanel');
+    const mainProjectText = within(activePanel)
+      .getAllByRole('article')
+      .map((article) => article.textContent ?? '');
+    expect(mainProjectText).toEqual(
+      projects.map(({ name }) => expect.stringContaining(name)),
+    );
+
+    fireEvent.mouseDown(miniTab, { button: 0, ctrlKey: false });
+    expect(miniTab).toHaveAttribute('aria-selected', 'true');
+    activePanel = screen.getByRole('tabpanel');
+    expect(within(activePanel).getByText('Mini projects will be added here')).toBeInTheDocument();
+    expect(within(activePanel).queryByRole('article')).not.toBeInTheDocument();
+
+    fireEvent.keyDown(miniTab, { key: 'ArrowLeft' });
+    await waitFor(() => expect(mainTab).toHaveFocus());
+    expect(mainTab).toHaveAttribute('aria-selected', 'true');
+  });
+
   it('keeps project destinations inside the opened dialog', () => {
     render(<Work />);
 

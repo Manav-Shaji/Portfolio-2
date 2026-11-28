@@ -8,6 +8,24 @@ import { projects } from '@/data/projects';
 import { ProjectCard } from './ProjectCard';
 
 describe('ProjectCard', () => {
+  it('uses a concise project-specific name for every dialog trigger', () => {
+    render(
+      <>
+        {projects.map((project) => (
+          <ProjectCard key={project.name} project={project} />
+        ))}
+      </>,
+    );
+
+    for (const project of projects) {
+      const accessibleName = `Open project details for ${project.name}`;
+      const trigger = screen.getByRole('button', { name: accessibleName });
+
+      expect(trigger).toHaveAccessibleName(accessibleName);
+      expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+    }
+  });
+
   it('opens accessible project details from its image-fallback card', () => {
     render(<ProjectCard project={projects[0]} />);
 

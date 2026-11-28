@@ -1,6 +1,7 @@
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
 import { Navigation } from './Navigation';
+import { ThemeProvider } from './ThemeProvider';
 
 const originalScrollIntoView = Element.prototype.scrollIntoView;
 
@@ -34,10 +35,12 @@ afterEach(() => {
 
 function renderNavigation() {
   render(
-    <>
-      <Navigation />
-      <section id="about">About section</section>
-    </>,
+    <ThemeProvider>
+      <>
+        <Navigation />
+        <section id="about">About section</section>
+      </>
+    </ThemeProvider>,
   );
 }
 
@@ -60,6 +63,18 @@ describe('Navigation', () => {
     const resumeLink = screen.getByRole('link', { name: 'Resume' });
     expect(resumeLink).toHaveAttribute('href', '/Resume.pdf');
     expect(resumeLink).toHaveAttribute('download');
+  });
+
+  it('offers the theme toggle in the desktop header and mobile menu', () => {
+    renderNavigation();
+
+    expect(screen.getByRole('button', { name: 'Toggle dark mode' })).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle mobile navigation' }));
+    const mobileNavigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
+    expect(
+      within(mobileNavigation).getByRole('button', { name: 'Toggle dark mode' }),
+    ).toBeInTheDocument();
   });
 
   it('scrolls to and focuses a section from a navigation link', async () => {

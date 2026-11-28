@@ -274,4 +274,58 @@ describe('POST /api/contact', () => {
     });
     expect(sendMailMock).toHaveBeenCalledTimes(5);
   });
+
+  it('uses Vercel trusted forwarding identity instead of arbitrary forwarding values', async () => {
+    configureEmailEnvironment();
+    vi.stubEnv('VERCEL', '1');
+
+    for (let requestNumber = 0; requestNumber < 5; requestNumber += 1) {
+      const response = await POST(
+        new Request('http://localhost/api/contact', {
+          method: 'POST',
+          headers: {
+            'content-type': 'application/json',
+            'x-vercel-forwarded-for': '203.0.113.30',
+            'x-forwarded-for': `198.51.100.${requestNumber + 1}`,
+          },
+          body: JSON.stringify(validPayload),
+        }),
+      );
+      expect(response.status).toBe(200);
+    }
+
+    const sixthResponse = await POST(
+      new Request('http://localhost/api/contact', {
+        method: 'POST',
+        headers: {
+          'content-type': 'application/json',
+          'x-vercel-forwarded-for': '203.0.113.30',
+          'x-forwarded-for': '198.51.100.99',
+        },
+        body: JSON.stringify(validPayload),
+      }),
+    );
+
+    expect(sixthResponse.status).toBe(429);
+    expect(sendMailMock).toHaveBeenCalledTimes(5);
+  });
+
+  it('fails closed for spoofed forwarding headers when no trusted Vercel identity exists', async () => {
+    configureEmailEnvironment();
+    vi.stubEnv('VERCEL', '1');
+
+    for (let requestNumber = 0; requestNumber < 5; requestNumber += 1) {
+      const response = await POST(
+        createRequest(validPayload, `198.51.100.${requestNumber + 1}`),
+      );
+      expect(response.status).toBe(200);
+    }
+
+    const sixthResponse = await POST(
+      createRequest(validPayload, '198.51.100.99'),
+    );
+
+    expect(sixthResponse.status).toBe(429);
+    expect(sendMailMock).toHaveBeenCalledTimes(5);
+  });
 });

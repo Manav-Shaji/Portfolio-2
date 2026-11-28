@@ -40,7 +40,7 @@ export function SocialLinks({ size }: Props) {
             aria-label={label}
             className={`social-link ${size === 'sm' ? 'size-8 max-md:size-11' : 'size-11'}`}
             href={href}
-            rel={isEmail ? undefined : 'noreferrer'}
+            rel={isEmail ? undefined : 'noopener noreferrer'}
             target={isEmail ? undefined : '_blank'}
           >
             <SocialIconGraphic icon={icon} size={size} />

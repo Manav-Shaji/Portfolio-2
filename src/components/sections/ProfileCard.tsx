@@ -54,7 +54,7 @@ export function ProfileCard({ image }: Props) {
         className="flex h-full w-full items-center justify-center"
         style={placeholderStyle}
       >
-        <span className="font-mono text-6xl font-medium text-[var(--accent)]">
+        <span className="font-mono text-6xl font-medium text-[var(--accent-foreground)]">
           MS
         </span>
       </span>
@@ -69,7 +69,7 @@ export function ProfileCard({ image }: Props) {
         layoutId={layoutId}
         onClick={() => setIsOpen(true)}
         transition={{ duration: transitionDuration, ease: 'easeOut' }}
-        className="group relative z-[1] block h-80 w-full cursor-pointer overflow-hidden text-left transition-colors hover:bg-[var(--surface)] active:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent)]"
+        className="group relative z-[1] block h-80 w-full cursor-pointer overflow-hidden text-left transition-colors hover:bg-[var(--surface)] active:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-foreground)]"
       >
         <span className="absolute inset-0 block bg-[var(--surface-raised)]">
           {portrait}
@@ -104,7 +104,7 @@ export function ProfileCard({ image }: Props) {
               tabIndex={-1}
               layoutId={layoutId}
               transition={{ duration: transitionDuration, ease: 'easeOut' }}
-              className="relative grid h-[min(85dvh,48rem)] w-full max-w-5xl grid-rows-[16rem_minmax(0,1fr)] overflow-hidden rounded-[28px] border border-[var(--border)] bg-[var(--surface)] shadow-2xl md:grid-cols-2 md:grid-rows-1"
+              className="relative grid h-[min(85dvh,48rem)] w-full max-w-5xl grid-rows-[16rem_minmax(0,1fr)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] md:grid-cols-2 md:grid-rows-1"
             >
               <span className="block min-h-0 overflow-hidden bg-[var(--surface-raised)]">
                 {portrait}
@@ -146,7 +146,7 @@ export function ProfileCard({ image }: Props) {
                         <li key={point} className="flex items-start gap-3">
                           <span
                             aria-hidden="true"
-                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent)]"
+                            className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-foreground)]"
                           />
                           <span>{point}</span>
                         </li>
@@ -178,7 +178,7 @@ export function ProfileCard({ image }: Props) {
                       <a
                         href={site.resumeUrl}
                         download
-                        className="inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-[#050505] transition-colors hover:bg-[var(--accent-hover)]"
+                        className="inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
                       >
                         Download resume
                       </a>
@@ -191,7 +191,9 @@ export function ProfileCard({ image }: Props) {
                         <li key={social.label}>
                           <a
                             href={social.href}
-                            className="inline-flex min-h-11 items-center text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] focus-visible:text-[var(--accent)] active:text-[var(--accent)]"
+                            target={social.icon === 'mail' ? undefined : '_blank'}
+                            rel={social.icon === 'mail' ? undefined : 'noopener noreferrer'}
+                            className="inline-flex min-h-11 items-center text-[var(--text-muted)] transition-colors hover:text-[var(--accent-foreground)] focus-visible:text-[var(--accent-foreground)] active:text-[var(--accent-foreground)]"
                           >
                             {social.label}
                           </a>
@@ -207,7 +209,7 @@ export function ProfileCard({ image }: Props) {
                 type="button"
                 aria-label="Close profile details"
                 onClick={onClose}
-                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent)]"
+                className="absolute right-4 top-4 z-20 flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--surface)] text-[var(--text)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-[var(--accent-foreground)]"
               >
                 <X aria-hidden="true" className="h-5 w-5" />
               </button>

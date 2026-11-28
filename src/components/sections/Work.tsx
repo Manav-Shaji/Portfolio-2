@@ -1,5 +1,6 @@
 import { projects } from '@/data/projects';
 import { getProjectImage } from '@/lib/projectImages';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/primitives/tabs';
 import { ProjectCard } from './ProjectCard';
 
 export function Work() {
@@ -23,11 +24,39 @@ export function Work() {
         </span>
       </div>
 
-      <div className="project-grid">
-        {projectCards.map((project) => (
-          <ProjectCard key={project.name} project={project} />
-        ))}
-      </div>
+      <Tabs defaultValue="main" className="gap-5">
+        <TabsList
+          aria-label="Project types"
+          className="h-auto min-h-11 w-full flex-wrap justify-start gap-1 rounded-lg border border-[var(--border)] bg-[var(--surface)] p-1 sm:w-fit"
+        >
+          <TabsTrigger
+            value="main"
+            className="min-h-11 flex-none rounded border-0 px-4 text-[var(--text-muted)] hover:text-[var(--text)] data-active:border data-active:border-[var(--border)] data-active:bg-[var(--surface-raised)] data-active:text-[var(--text)] data-active:shadow-none focus-visible:border-[var(--text-muted)] focus-visible:ring-2 focus-visible:ring-[var(--text-muted)] focus-visible:outline-transparent!"
+          >
+            Main Projects
+          </TabsTrigger>
+          <TabsTrigger
+            value="mini"
+            className="min-h-11 flex-none rounded border-0 px-4 text-[var(--text-muted)] hover:text-[var(--text)] data-active:border data-active:border-[var(--border)] data-active:bg-[var(--surface-raised)] data-active:text-[var(--text)] data-active:shadow-none focus-visible:border-[var(--text-muted)] focus-visible:ring-2 focus-visible:ring-[var(--text-muted)] focus-visible:outline-transparent!"
+          >
+            Mini Projects
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="main">
+          <div className="project-grid">
+            {projectCards.map((project) => (
+              <ProjectCard key={project.name} project={project} />
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="mini">
+          <p className="border-t border-[var(--border)] pt-6 text-sm text-[var(--text-muted)]">
+            Mini projects will be added here
+          </p>
+        </TabsContent>
+      </Tabs>
     </section>
   );
 }
