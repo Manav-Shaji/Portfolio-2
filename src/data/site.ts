@@ -4,7 +4,7 @@ const linkedin = 'https://www.linkedin.com/in/manavshaji/';
 
 export const introStats = [
   ['MCA graduate', '2026'],
-  ['Focus', 'Full-Stack & Frontend'],
+  ['Focus', 'Full-Stack Developer'],
   ['Based in', 'Kozhikode, Kerala'],
 ];
 
@@ -20,7 +20,7 @@ export const focusPoints = [
 ] as const;
 
 export const aboutStatement =
-  'I work across frontend development and full-stack features, from interface details to the data flows behind them. I aim for usable interfaces and practical implementation.';
+  'I work across full-stack features, from interface details to the data flows behind them. I aim for usable interfaces and practical implementation.';
 
 const siteData = {
   email: 'manav.shaji.m@gmail.com',
@@ -29,11 +29,11 @@ const siteData = {
   marquee: [
     'React',
     'Next.js',
-    'TypeScript',
-    'Tailwind CSS',
+    'JavaScript',
+    'CSS',
+    'Bootstrap',
     'Motion',
     'Node.js',
-    'Python',
     'PostgreSQL',
   ],
 } as const;

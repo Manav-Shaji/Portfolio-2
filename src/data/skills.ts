@@ -8,7 +8,7 @@ export const skillGroups = [
   {
     title: 'Frontend',
     icon: 'code',
-    items: ['React', 'Next.js', 'TypeScript', 'Tailwind CSS', 'Motion', 'Accessibility'],
+    items: ['React', 'Next.js', 'JavaScript', 'CSS', 'Bootstrap', 'Motion', 'Accessibility'],
   },
   {
     title: 'Backend',

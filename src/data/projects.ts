@@ -13,7 +13,7 @@ export const projects: readonly Project[] = [
     type: 'Finance dashboard',
     summary:
       'Built a responsive analytics platform for tracking budgets, subscriptions, and recurring expenses with role-based views and real-time summary insights.',
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
+    stack: ['Next.js', 'JavaScript', 'Supabase', 'CSS', 'Bootstrap'],
   },
   {
     name: 'SignalBoard',

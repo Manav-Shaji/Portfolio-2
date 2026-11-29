@@ -1,6 +1,6 @@
 # Manav Shaji — Portfolio
 
-The source for Manav Shaji’s frontend and full-stack developer portfolio. Built with Next.js App Router, React, TypeScript, and Tailwind CSS v4.
+The source for Manav Shaji’s frontend and full-stack developer portfolio. Built with Next.js App Router, React, JavaScript, CSS, and Bootstrap.
 
 ## What’s inside
 

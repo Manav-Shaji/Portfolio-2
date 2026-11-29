@@ -59,7 +59,7 @@ export function Hero() {
               <span className="engineering-map-index">01</span>
               <div>
                 <p>Interface</p>
-                <span>React · Next.js · TypeScript</span>
+                <span>React · Next.js · JavaScript</span>
               </div>
             </div>
             <div className="engineering-map-row">
@@ -73,7 +73,7 @@ export function Hero() {
               <span className="engineering-map-index">03</span>
               <div>
                 <p>Data</p>
-                <span>PostgreSQL · Supabase · Python</span>
+                <span>PostgreSQL · Supabase</span>
               </div>
             </div>
           </div>
