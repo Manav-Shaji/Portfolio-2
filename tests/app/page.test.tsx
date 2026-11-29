@@ -16,7 +16,7 @@ describe('HomePage', () => {
     expect(skipLink).toHaveAttribute('href', '#home');
     expect(container.querySelector('div')?.firstElementChild).toBe(skipLink);
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain(
-      'Frontend and full-stack development',
+      'Full-Stack Development',
     );
     expect(screen.queryByText(/thoughtful digital experiences/i)).not.toBeInTheDocument();
     expect(screen.queryByText('Reliable software')).not.toBeInTheDocument();

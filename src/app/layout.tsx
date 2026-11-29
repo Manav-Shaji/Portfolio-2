@@ -21,7 +21,7 @@ const geistMono = Geist_Mono({
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const metadataBase = getMetadataBase(configuredSiteUrl, process.env.NODE_ENV);
-const siteTitle = 'Manav Shaji | Frontend and full-stack developer';
+const siteTitle = 'Manav Shaji | Full-Stack Developer';
 const siteDescription =
   'Portfolio of Manav Shaji, a frontend and full-stack developer based in Kozhikode, Kerala.';
 const personSchema = {

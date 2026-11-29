@@ -1,174 +1,82 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import { ArrowDownToLine, Copy } from 'lucide-react';
-import { toast } from 'sonner';
-import { site } from '@/data/site';
+import { profile } from '@/data/site';
 
-const services = [
-  'Frontend development',
-  'Full-stack apps',
-  'UI implementation',
-  'Performance tuning',
-];
+type StampDetails = {
+  date: string;
+  time: string;
+  dateTime: string;
+};
 
-function copyWithFallback(value: string): boolean {
-  const textArea = document.createElement('textarea');
-  textArea.value = value;
-  textArea.setAttribute('readonly', '');
-  textArea.setAttribute('aria-hidden', 'true');
-  textArea.tabIndex = -1;
-  textArea.style.position = 'fixed';
-  textArea.style.left = '-9999px';
-  document.body.append(textArea);
-  textArea.select();
-
-  try {
-    return document.execCommand('copy');
-  } finally {
-    textArea.remove();
-  }
-}
-
-function getKolkataTime(): string {
-  return new Intl.DateTimeFormat('en-US', {
-    timeZone: 'Asia/Kolkata',
-    hour: 'numeric',
-    minute: '2-digit',
-    hourCycle: 'h12',
-  }).format(new Date());
+function getKolkataStamp(date: Date): StampDetails {
+  return {
+    date: new Intl.DateTimeFormat('en-GB', {
+      timeZone: 'Asia/Kolkata',
+      day: '2-digit',
+      month: 'short',
+    }).format(date),
+    time: new Intl.DateTimeFormat('en-US', {
+      timeZone: 'Asia/Kolkata',
+      hour: 'numeric',
+      minute: '2-digit',
+      hourCycle: 'h12',
+    }).format(date),
+    dateTime: date.toISOString(),
+  };
 }
 
 export function ContactInfoCard() {
-  const [localTime, setLocalTime] = useState('--:--');
+  const [stamp, setStamp] = useState<StampDetails>({
+    date: '-- ---',
+    time: '--:--',
+    dateTime: '',
+  });
 
   useEffect(() => {
-    const updateTime = () => setLocalTime(getKolkataTime());
-    updateTime();
-    const timer = window.setInterval(updateTime, 60_000);
+    const updateStamp = () => setStamp(getKolkataStamp(new Date()));
+    updateStamp();
+    const interval = window.setInterval(updateStamp, 60_000);
 
-    return () => window.clearInterval(timer);
+    return () => window.clearInterval(interval);
   }, []);
 
-  const handleCopyEmail = async () => {
-    let copied = false;
-
-    try {
-      if (navigator.clipboard?.writeText) {
-        await navigator.clipboard.writeText(site.email);
-        copied = true;
-      }
-    } catch {
-      copied = false;
-    }
-
-    if (!copied) {
-      try {
-        copied = copyWithFallback(site.email);
-      } catch {
-        copied = false;
-      }
-    }
-
-    if (copied) {
-      toast.success('Email copied');
-      return;
-    }
-
-    toast.error('Could not copy email. Copy the address manually');
-  };
-
   return (
-    <article
-      aria-label="Contact details"
-      className="relative flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] p-5 md:p-6"
-    >
-      <div className="relative z-10 flex flex-1 flex-col">
-        <div>
-          <h3 className="text-xl font-semibold leading-7 text-[var(--text)]">
-            Let’s discuss a role or project
-          </h3>
-          <p className="mt-3 text-sm leading-6 text-[var(--text-muted)]">
-            I’m seeking an entry-level frontend or full-stack role, with a focus on usable
-            interfaces and practical engineering.
-          </p>
-        </div>
-
-        <p className="mt-4 inline-flex w-fit items-center gap-2 border-l-2 border-[var(--accent-foreground)] pl-3 font-mono text-[12px] text-[var(--text-muted)] sm:text-[13px]">
-          <span
-            aria-hidden="true"
-            className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-foreground)]"
-          />
-          Seeking full-time roles · 2026
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_100px] items-start gap-3 max-[380px]:grid-cols-1">
+      <div className="min-w-0">
+        <p className="text-sm font-medium text-[var(--contact-paper-muted)]">To</p>
+        <h3 className="mt-2 text-[1.375rem] font-semibold leading-tight tracking-[-0.02em] text-[var(--contact-paper-ink)]">
+          {profile.name}
+        </h3>
+        <p className="mt-1 text-[0.9375rem] leading-6 text-[var(--contact-paper-ink)]">
+          {profile.role}
         </p>
-
-        <dl className="mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)]">
-          <div className="flex items-center justify-between gap-3 py-1">
-            <dt className="shrink-0 font-mono text-[12px] text-[var(--text-muted)]">Email</dt>
-            <dd className="flex min-w-0 flex-wrap items-center justify-end gap-2">
-              <a
-                href={`mailto:${site.email}`}
-                className="inline-flex min-h-11 min-w-0 items-center break-all text-right text-sm font-medium text-[var(--text)] transition-colors hover:text-[var(--accent-foreground)] active:text-[var(--accent-foreground)]"
-              >
-                {site.email}
-              </a>
-              <button
-                type="button"
-                aria-label="Copy email address"
-                onClick={handleCopyEmail}
-                className="inline-flex min-h-11 min-w-11 shrink-0 items-center justify-center rounded-lg border border-[var(--border-control)] text-[var(--text-muted)] transition-colors hover:border-[var(--text-muted)] hover:text-[var(--text)]"
-              >
-                <Copy aria-hidden="true" size={15} />
-              </button>
-            </dd>
-          </div>
-
-          <div className="flex items-center justify-between gap-3 py-1">
-            <dt className="shrink-0 font-mono text-[12px] text-[var(--text-muted)]">Location</dt>
-            <dd className="flex min-w-0 flex-wrap justify-end gap-x-1 text-right text-sm text-[var(--text)]">
-              <span>Kozhikode, Kerala ·</span>
-              <time
-                role="timer"
-                aria-label="Local time in Kozhikode"
-                aria-live="off"
-                className="font-mono tabular-nums"
-              >
-                {localTime} IST
-              </time>
-            </dd>
-          </div>
-
-        </dl>
-
-        <div className="mt-2">
-          <p className="text-[12px] text-[var(--text-muted)]">
-            Areas I can help with
-          </p>
-          <ul className="flex flex-wrap gap-1.5" aria-label="Areas I can help with">
-            {services.map((service) => (
-              <li
-                key={service}
-                className="border-l border-[var(--border)] pl-2.5 text-[12px] leading-5 text-[var(--text-muted)]"
-              >
-                {service}
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        {site.resumeUrl !== null && (
-          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 pt-2">
-            <a
-              href={site.resumeUrl}
-              download
-              className="mint-cta inline-flex min-h-11 items-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
-            >
-              Download resume
-              <ArrowDownToLine aria-hidden="true" size={16} />
-            </a>
-          </div>
-        )}
+        <p className="text-[0.9375rem] leading-6 text-[var(--contact-paper-ink)]">
+          Kerala, India
+        </p>
       </div>
-    </article>
+
+      <div
+        aria-hidden="true"
+        className="mt-1 flex h-[106px] w-[100px] rotate-[-7deg] items-center justify-center justify-self-end border border-dashed border-[var(--contact-paper-muted)] p-2 text-center max-[380px]:mt-3"
+      >
+        <div className="flex size-[84px] flex-col items-center justify-center rounded-full border-2 border-[var(--contact-paper-ink)] p-1">
+          <div className="flex size-full flex-col items-center justify-center rounded-full border border-[var(--contact-paper-ink)]">
+            <span className="text-[0.625rem] leading-4 text-[var(--contact-paper-muted)]">
+              Kerala
+            </span>
+            <time
+              dateTime={stamp.dateTime || undefined}
+              className="text-sm font-semibold leading-4 text-[var(--contact-paper-ink)]"
+            >
+              {stamp.date}
+            </time>
+            <span className="text-[0.625rem] leading-4 text-[var(--contact-paper-muted)]">
+              {stamp.time}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }

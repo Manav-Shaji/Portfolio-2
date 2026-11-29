@@ -11,6 +11,14 @@ describe('SocialLinks', () => {
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
 
-    expect(screen.getByRole('link', { name: 'Email' })).not.toHaveAttribute('target');
+    const emailLink = screen.getByRole('link', {
+      name: 'Email, opens Gmail in a new tab',
+    });
+    expect(emailLink).toHaveAttribute('target', '_blank');
+    expect(emailLink).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(emailLink).toHaveAttribute(
+      'href',
+      'https://mail.google.com/mail/?view=cm&fs=1&to=manav.shaji.m%40gmail.com',
+    );
   });
 });

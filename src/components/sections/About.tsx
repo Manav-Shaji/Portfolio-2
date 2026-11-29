@@ -1,4 +1,3 @@
-import { AboutParagraph } from './AboutParagraph';
 import { ProfileCard } from './ProfileCard';
 import { aboutStatement, introStats } from '@/data/site';
 import { getProfileImage } from '@/lib/profileImage';
@@ -18,7 +17,9 @@ export function About() {
       </div>
       <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr]">
         <div>
-          <AboutParagraph text={aboutStatement} />
+          <p className="max-w-xl text-lg leading-8 text-[var(--text-muted)]">
+            {aboutStatement}
+          </p>
           <div className="mt-8 flex flex-wrap gap-4 border-t border-[var(--border)] pt-4 text-sm text-[var(--text-muted)]">
             <span className="border-l border-[var(--border)] pl-3">
               Performance-aware

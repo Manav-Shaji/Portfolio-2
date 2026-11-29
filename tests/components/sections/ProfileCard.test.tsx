@@ -29,14 +29,14 @@ describe('ProfileCard', () => {
       expect(within(dialog).getByText(value)).toBeInTheDocument();
     }
     for (const social of site.socials) {
-      const link = within(dialog).getByRole('link', { name: social.label });
+      const accessibleName =
+        social.icon === 'mail'
+          ? 'Email, opens Gmail in a new tab'
+          : social.label;
+      const link = within(dialog).getByRole('link', { name: accessibleName });
       expect(link).toHaveAttribute('href', social.href);
-      if (social.icon === 'mail') {
-        expect(link).not.toHaveAttribute('target');
-      } else {
-        expect(link).toHaveAttribute('target', '_blank');
-        expect(link).toHaveAttribute('rel', 'noopener noreferrer');
-      }
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
     const resumeLink = within(dialog).getByRole('link', { name: 'Download resume' });
     expect(resumeLink).toHaveAttribute('href', site.resumeUrl);

@@ -69,7 +69,7 @@ export function ProfileCard({ image }: Props) {
         layoutId={layoutId}
         onClick={() => setIsOpen(true)}
         transition={{ duration: transitionDuration, ease: 'easeOut' }}
-        className="group relative z-[1] block h-80 w-full cursor-pointer overflow-hidden text-left transition-colors hover:bg-[var(--surface)] active:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-foreground)]"
+        className="group relative z-[1] block h-72 w-full cursor-pointer overflow-hidden text-left transition-colors hover:bg-[var(--surface)] active:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-foreground)]"
       >
         <span className="absolute inset-0 block bg-[var(--surface-raised)]">
           {portrait}
@@ -190,8 +190,9 @@ export function ProfileCard({ image }: Props) {
                         <li key={social.label}>
                           <a
                             href={social.href}
-                            target={social.icon === 'mail' ? undefined : '_blank'}
-                            rel={social.icon === 'mail' ? undefined : 'noopener noreferrer'}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label={social.icon === 'mail' ? 'Email, opens Gmail in a new tab' : social.label}
                             className="inline-flex min-h-11 items-center text-[var(--text-muted)] transition-colors hover:text-[var(--accent-foreground)] focus-visible:text-[var(--accent-foreground)] active:text-[var(--accent-foreground)]"
                           >
                             {social.label}

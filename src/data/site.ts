@@ -10,7 +10,7 @@ export const introStats = [
 
 export const profile = {
   name: 'Manav Shaji',
-  role: 'Frontend and full-stack developer',
+  role: 'Full-Stack Developer',
 } as const;
 
 export const focusPoints = [
@@ -53,7 +53,7 @@ export const site = {
     },
     {
       label: 'Email',
-      href: `mailto:${siteData.email}`,
+      href: `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(siteData.email)}`,
       icon: 'mail',
     },
   ] satisfies ReadonlyArray<{

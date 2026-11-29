@@ -16,7 +16,7 @@ export function ScrollProgress() {
       progressFrame = window.requestAnimationFrame(() => {
         const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
         const value = scrollableHeight > 0 ? (window.scrollY / scrollableHeight) * 100 : 0;
-        progress?.style.setProperty('--progress', `${value}%`);
+        progress?.style.setProperty('--progress', String(value / 100));
         progress?.setAttribute('aria-valuenow', String(Math.round(value)));
         if (nav) nav.dataset.scrolled = String(window.scrollY > 80);
         progressFrame = null;

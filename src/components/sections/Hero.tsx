@@ -2,7 +2,6 @@ import { ArrowUpRight, Mail } from 'lucide-react';
 import { Marquee } from '@/components/ui/Marquee';
 import { SocialLinks } from '@/components/ui/SocialLinks';
 import { site } from '@/data/site';
-import { HeroVisual } from './HeroVisual';
 
 export function Hero() {
   return (
@@ -12,11 +11,11 @@ export function Hero() {
           <div className="lg:col-span-2">
             <p className="section-tag mb-6 flex items-center gap-3 text-[var(--text-muted)]">
               <span className="status-dot inline-flex h-2 w-2 rounded-full bg-[var(--accent-foreground)]" />
-              Seeking frontend and full-stack roles
+              Seeking full-stack roles
             </p>
 
             <h1 className="hero-heading max-w-[18ch] font-semibold text-[var(--text)]">
-              Frontend and full-stack development
+               Full-Stack Development
               <span className="hero-accent block">for responsive web products</span>
             </h1>
           </div>
@@ -47,7 +46,37 @@ export function Hero() {
             </div>
           </div>
 
-          <HeroVisual />
+          <div
+            role="group"
+            aria-label="Frontend, application, and data technologies"
+            className="hero-engineering-map w-full lg:max-w-[24rem] lg:justify-self-end"
+          >
+            <div className="engineering-map-header">
+              <span>Development map</span>
+              <span className="font-mono tabular-nums">01—03</span>
+            </div>
+            <div className="engineering-map-row">
+              <span className="engineering-map-index">01</span>
+              <div>
+                <p>Interface</p>
+                <span>React · Next.js · TypeScript</span>
+              </div>
+            </div>
+            <div className="engineering-map-row">
+              <span className="engineering-map-index">02</span>
+              <div>
+                <p>Application</p>
+                <span>Node.js · REST APIs · Motion</span>
+              </div>
+            </div>
+            <div className="engineering-map-row">
+              <span className="engineering-map-index">03</span>
+              <div>
+                <p>Data</p>
+                <span>PostgreSQL · Supabase · Python</span>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
       <Marquee items={site.marquee} />

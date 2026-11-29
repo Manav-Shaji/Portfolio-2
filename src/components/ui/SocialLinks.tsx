@@ -37,11 +37,11 @@ export function SocialLinks({ size }: Props) {
         return (
           <a
             key={label}
-            aria-label={label}
+            aria-label={isEmail ? 'Email, opens Gmail in a new tab' : label}
             className={`social-link ${size === 'sm' ? 'size-8 max-md:size-11' : 'size-11'}`}
             href={href}
-            rel={isEmail ? undefined : 'noopener noreferrer'}
-            target={isEmail ? undefined : '_blank'}
+            rel="noopener noreferrer"
+            target="_blank"
           >
             <SocialIconGraphic icon={icon} size={size} />
           </a>

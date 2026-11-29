@@ -16,7 +16,7 @@ export function Work() {
   const miniProjectCards = getProjectCards(miniProjects);
 
   return (
-    <section id="work" className="py-[var(--section-space)]">
+    <section id="work" className="pt-0 pb-[var(--section-space)]">
       <div className="mb-12 flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
         <h2
           aria-label="Work"

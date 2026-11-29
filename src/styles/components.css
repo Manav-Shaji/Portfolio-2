@@ -122,10 +122,6 @@
   vertical-align: 0.18em;
 }
 
-.hero-skill-stack {
-  border-top: 1px solid var(--border);
-}
-
 .hero-engineering-map {
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
@@ -224,7 +220,7 @@
 
 /* Page progress */
 .page-progress {
-  --progress: 0%;
+  --progress: 0;
   position: fixed;
   z-index: 100;
   top: 0;
@@ -236,10 +232,12 @@
 
 .page-progress span {
   display: block;
-  width: var(--progress);
+  width: 100%;
   height: 100%;
   background: var(--accent-foreground);
-  transition: width 80ms linear;
+  transform: scaleX(var(--progress));
+  transform-origin: left center;
+  will-change: transform;
 }
 
 @media (prefers-reduced-motion: reduce) {

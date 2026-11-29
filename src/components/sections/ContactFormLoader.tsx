@@ -8,16 +8,28 @@ const ContactForm = dynamic(
   { ssr: false, loading: () => <ContactFormPlaceholder /> },
 );
 
-function ContactFormPlaceholder() {
+type ContactFormLoaderProps = {
+  emailConfigured: boolean;
+};
+
+function ContactFormPlaceholder({
+  emailConfigured = true,
+}: {
+  emailConfigured?: boolean;
+}) {
+  const sizeClass = emailConfigured
+    ? 'min-h-[800px] md:min-h-[370px]'
+    : 'min-h-[350px]';
+
   return (
     <div
       aria-hidden="true"
-      className="min-h-[35rem] rounded-lg border border-[var(--border)] bg-[var(--surface)] md:min-h-[29.25rem]"
+      className={`mt-8 rounded-xl bg-[var(--contact-paper)] ${sizeClass}`}
     />
   );
 }
 
-export function ContactFormLoader() {
+export function ContactFormLoader({ emailConfigured }: ContactFormLoaderProps) {
   const placeholderRef = useRef<HTMLDivElement>(null);
   const [shouldLoad, setShouldLoad] = useState(false);
 
@@ -44,7 +56,11 @@ export function ContactFormLoader() {
 
   return (
     <div ref={placeholderRef}>
-      {shouldLoad ? <ContactForm /> : <ContactFormPlaceholder />}
+      {shouldLoad ? (
+        <ContactForm emailConfigured={emailConfigured} />
+      ) : (
+        <ContactFormPlaceholder emailConfigured={emailConfigured} />
+      )}
     </div>
   );
 }
