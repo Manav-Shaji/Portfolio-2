@@ -5,22 +5,22 @@ const linkedin = 'https://www.linkedin.com/in/manavshaji/';
 export const introStats = [
   ['MCA graduate', '2026'],
   ['Focus', 'Full-Stack & Frontend'],
-  ['Based in', 'India'],
+  ['Based in', 'Kozhikode, Kerala'],
 ];
 
 export const profile = {
   name: 'Manav Shaji',
-  role: 'Frontend & Full-Stack Developer',
+  role: 'Frontend and full-stack developer',
 } as const;
 
 export const focusPoints = [
-  'Building responsive interfaces with a strong eye for usability and detail.',
-  'Connecting front-end design to backend data flows and production constraints.',
-  'Improving workflow clarity through cleaner architecture and thoughtful iteration.',
+  'I build responsive interfaces with attention to usability and detail.',
+  'I connect interface work to backend data flows and production needs.',
+  'I use clear structure and iteration to improve how features fit together.',
 ] as const;
 
 export const aboutStatement =
-  'I enjoy turning product requirements into experiences that feel clear, polished, and reliable. My work sits at the intersection of design thinking, front-end craft, and practical engineering decisions that keep teams moving.';
+  'I work across frontend development and full-stack features, from interface details to the data flows behind them. I aim for usable interfaces and practical implementation.';
 
 const siteData = {
   email: 'manav.shaji.m@gmail.com',
@@ -31,7 +31,6 @@ const siteData = {
     'Next.js',
     'TypeScript',
     'Tailwind CSS',
-    'GSAP',
     'Motion',
     'Node.js',
     'Python',

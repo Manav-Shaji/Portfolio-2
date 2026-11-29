@@ -9,29 +9,29 @@ export const CONTACT_LIMITS = {
 export const contactSchema = z.object({
   name: z
     .string()
-    .refine((value) => !/[\r\n]/.test(value), 'Please enter your name.')
+    .refine((value) => !/[\r\n]/.test(value), 'Enter your name')
     .pipe(
       z
         .string()
         .trim()
-        .min(CONTACT_LIMITS.name.min, 'Please enter your name.')
-        .max(CONTACT_LIMITS.name.max, 'Please enter your name.'),
+        .min(CONTACT_LIMITS.name.min, 'Enter your name')
+        .max(CONTACT_LIMITS.name.max, 'Enter your name'),
     ),
   email: z
     .string()
     .trim()
-    .email('Please enter a valid email.')
-    .max(CONTACT_LIMITS.email.max, 'Please enter a valid email.'),
+    .email('Enter a valid email address')
+    .max(CONTACT_LIMITS.email.max, 'Enter a valid email address'),
   message: z
     .string()
     .trim()
     .min(
       CONTACT_LIMITS.message.min,
-      'Tell me a bit more about your project or role.',
+      'Add a few details about the role or project',
     )
     .max(
       CONTACT_LIMITS.message.max,
-      'Tell me a bit more about your project or role.',
+      'Add a few details about the role or project',
     ),
   company_url: z.string().optional(),
 });

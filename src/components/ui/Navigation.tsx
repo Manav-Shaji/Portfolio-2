@@ -1,7 +1,6 @@
 'use client';
 
 import { useEffect, useState } from 'react';
-import type { MouseEvent } from 'react';
 import { Download, Menu, X } from 'lucide-react';
 import { Button } from '@/components/primitives/button';
 import {
@@ -15,10 +14,8 @@ import {
 import { ThemePreferenceControl } from '@/components/ui/ThemePreferenceControl';
 import { navItems } from '@/data/navigation';
 import { site } from '@/data/site';
-import { usePrefersReducedMotion } from '@/hooks/usePrefersReducedMotion';
-import { getLenisInstance } from '@/lib/scroll';
 
-function scrollToSection(id: string, reducedMotion: boolean) {
+function focusSection(id: string): void {
   const section = document.getElementById(id);
   if (!section) return;
 
@@ -26,22 +23,10 @@ function scrollToSection(id: string, reducedMotion: boolean) {
     section.tabIndex = -1;
   }
 
-  const focusSection = () => section.focus({ preventScroll: true });
-  const lenis = getLenisInstance();
-  if (lenis) {
-    lenis.scrollTo(section, { onComplete: focusSection });
-    return;
-  }
-
-  section.scrollIntoView({
-    behavior: reducedMotion ? 'auto' : 'smooth',
-    block: 'start',
-  });
-  window.requestAnimationFrame(focusSection);
+  window.requestAnimationFrame(() => section.focus({ preventScroll: true }));
 }
 
 export function Navigation() {
-  const reducedMotion = usePrefersReducedMotion();
   const [activeSection, setActiveSection] = useState('');
   const [menuOpen, setMenuOpen] = useState(false);
 
@@ -106,17 +91,6 @@ export function Navigation() {
     return () => observer.disconnect();
   }, []);
 
-  const navigateTo = (id: string) => {
-    scrollToSection(id, reducedMotion);
-    setMenuOpen(false);
-  };
-
-  const handleSectionLinkClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-    event.preventDefault();
-    window.history.pushState(null, '', `#${id}`);
-    navigateTo(id);
-  };
-
   return (
     <>
       <header className="site-header sticky top-0 z-40 mx-auto w-full max-w-6xl px-4 md:px-6">
@@ -128,7 +102,7 @@ export function Navigation() {
             <a
               href="#home"
               className="flex items-center gap-2 text-left"
-              onClick={(event) => handleSectionLinkClick(event, 'home')}
+              onClick={() => focusSection('home')}
             >
               <span aria-hidden="true" className="flex h-9 w-9 items-center justify-center rounded-md border border-[var(--border)] bg-[var(--surface)] font-mono text-[0.75rem] font-medium text-[var(--text)]">
                 MS
@@ -144,7 +118,7 @@ export function Navigation() {
                   key={item.id}
                   href={`#${item.id}`}
                   aria-current={activeSection === item.id ? 'location' : undefined}
-                  onClick={(event) => handleSectionLinkClick(event, item.id)}
+                  onClick={() => focusSection(item.id)}
                   className={`group relative inline-flex min-h-11 items-center text-sm text-[var(--text-muted)] transition-colors duration-200 hover:text-[var(--text)] active:text-[var(--accent-foreground)] ${
                     activeSection === item.id ? 'text-[var(--text)]' : ''
                   }`}
@@ -182,7 +156,7 @@ export function Navigation() {
                   variant="ghost"
                   size="icon"
                   aria-expanded={menuOpen}
-                  aria-label="Toggle mobile navigation"
+                  aria-label="Toggle navigation menu"
                   className="min-h-11 min-w-11 rounded-lg border border-[var(--border-control)] text-[var(--text)] md:hidden"
                 >
                   {menuOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -194,10 +168,10 @@ export function Navigation() {
               >
                 <SheetHeader className="px-0 pb-2 pt-8">
                   <SheetTitle className="text-left text-base font-semibold text-[var(--text)]">
-                    Site navigation
+                    Navigation
                   </SheetTitle>
                   <SheetDescription className="text-left text-[var(--text-muted)]">
-                    Choose a section or download the resume.
+                    Choose a section or download the resume
                   </SheetDescription>
                 </SheetHeader>
                 <nav aria-label="Mobile navigation" className="flex flex-col gap-2">
@@ -206,7 +180,10 @@ export function Navigation() {
                       key={item.id}
                       href={`#${item.id}`}
                       aria-current={activeSection === item.id ? 'location' : undefined}
-                      onClick={(event) => handleSectionLinkClick(event, item.id)}
+                      onClick={() => {
+                        focusSection(item.id);
+                        setMenuOpen(false);
+                      }}
                       className={`flex min-h-11 items-center rounded-md px-3 text-left text-sm text-[var(--text-muted)] transition-colors hover:bg-[var(--surface-raised)] hover:text-[var(--text)] active:text-[var(--accent-foreground)] ${
                         activeSection === item.id
                           ? 'bg-[color-mix(in_srgb,var(--accent-foreground)_8%,transparent)] text-[var(--text)]'
@@ -228,7 +205,7 @@ export function Navigation() {
                     </a>
                   )}
                   <div className="mt-4 flex items-center justify-between border-t border-[var(--border)] pt-4">
-                    <span className="text-sm text-[var(--text-muted)]">Theme</span>
+                    <span className="text-sm text-[var(--text-muted)]">Color theme</span>
                     <ThemePreferenceControl />
                   </div>
                 </nav>

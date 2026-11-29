@@ -12,7 +12,7 @@ export function Hero() {
           <div className="lg:col-span-2">
             <p className="section-tag mb-6 flex items-center gap-3 text-[var(--text-muted)]">
               <span className="status-dot inline-flex h-2 w-2 rounded-full bg-[var(--accent-foreground)]" />
-              Available for frontend &amp; full-stack roles
+              Seeking frontend and full-stack roles
             </p>
 
             <h1 className="hero-heading max-w-[18ch] font-semibold text-[var(--text)]">
@@ -41,7 +41,7 @@ export function Hero() {
 
             <div className="mt-8 flex flex-wrap items-center gap-4">
               <span className="font-mono text-xs text-[var(--text-muted)]">
-                Find me on
+                Profiles
               </span>
               <SocialLinks size="md" />
             </div>

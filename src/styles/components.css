@@ -26,7 +26,7 @@
 
 .tech-marquee-list {
   display: grid;
-  grid-template-columns: repeat(9, minmax(0, 1fr));
+  grid-template-columns: repeat(var(--tech-marquee-columns), minmax(0, 1fr));
   max-width: 1152px;
   margin-inline: auto;
   padding-inline: 24px;

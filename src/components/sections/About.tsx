@@ -21,13 +21,13 @@ export function About() {
           <AboutParagraph text={aboutStatement} />
           <div className="mt-8 flex flex-wrap gap-4 border-t border-[var(--border)] pt-4 text-sm text-[var(--text-muted)]">
             <span className="border-l border-[var(--border)] pl-3">
-              Performance-first
+              Performance-aware
             </span>
             <span className="border-l border-[var(--border)] pl-3">
-              Accessible interfaces
+              Accessible UI
             </span>
             <span className="border-l border-[var(--border)] pl-3">
-              Pragmatic engineering
+              Practical engineering
             </span>
           </div>
         </div>

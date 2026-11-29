@@ -11,7 +11,7 @@ describe('ProfileCard', () => {
     });
     expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
     expect(within(trigger).getByText('MS')).toBeInTheDocument();
-    expect(screen.getByText('Tap to read more')).toBeInTheDocument();
+    expect(screen.getByText('View profile')).toBeInTheDocument();
 
     fireEvent.click(trigger);
 
@@ -38,15 +38,16 @@ describe('ProfileCard', () => {
         expect(link).toHaveAttribute('rel', 'noopener noreferrer');
       }
     }
-    expect(within(dialog).getByRole('link', { name: 'Download resume' }))
-      .toHaveAttribute('href', site.resumeUrl);
+    const resumeLink = within(dialog).getByRole('link', { name: 'Download resume' });
+    expect(resumeLink).toHaveAttribute('href', site.resumeUrl);
+    expect(resumeLink).toHaveClass('mint-cta');
   });
 
   it('replaces a failed portrait with the initials placeholder', () => {
     render(<ProfileCard image="/missing-profile.jpg" />);
 
     fireEvent.error(
-      screen.getByRole('img', { name: 'Portrait of Manav Shaji' }),
+      screen.getByRole('img', { name: 'Manav Shaji' }),
     );
 
     expect(screen.getByText('MS')).toBeInTheDocument();

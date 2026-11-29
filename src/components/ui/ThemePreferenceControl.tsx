@@ -10,13 +10,13 @@ export function ThemePreferenceControl() {
     preference === 'system' ? Monitor : resolvedTheme === 'dark' ? Moon : Sun;
   const title =
     preference === 'system'
-      ? `System preference; click to use ${nextTheme} theme`
-      : `Click to switch to ${nextTheme} theme`;
+      ? `System theme; switch to ${nextTheme}`
+      : `Switch to ${nextTheme} theme`;
 
   return (
     <button
       type="button"
-      aria-label="Toggle dark mode"
+      aria-label="Change theme"
       aria-pressed={resolvedTheme === 'dark'}
       title={title}
       onClick={() => setPreference(nextTheme)}

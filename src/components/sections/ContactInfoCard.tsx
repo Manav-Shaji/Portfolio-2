@@ -75,7 +75,7 @@ export function ContactInfoCard() {
       return;
     }
 
-    toast.error('Could not copy email. Please copy the address manually.');
+    toast.error('Could not copy email. Copy the address manually');
   };
 
   return (
@@ -86,11 +86,11 @@ export function ContactInfoCard() {
       <div className="relative z-10 flex flex-1 flex-col">
         <div>
           <h3 className="text-xl font-semibold leading-7 text-[var(--text)]">
-            Let’s build something thoughtful.
+            Let’s discuss a role or project
           </h3>
           <p className="mt-3 text-sm leading-6 text-[var(--text-muted)]">
-            I’m currently open to entry-level full-stack and front-end opportunities where strong
-            product thinking, UX clarity, and clean engineering matter.
+            I’m seeking an entry-level frontend or full-stack role, with a focus on usable
+            interfaces and practical engineering.
           </p>
         </div>
 
@@ -99,7 +99,7 @@ export function ContactInfoCard() {
             aria-hidden="true"
             className="h-2 w-2 shrink-0 rounded-full bg-[var(--accent-foreground)]"
           />
-          Open to full-time roles · 2026
+          Seeking full-time roles · 2026
         </p>
 
         <dl className="mt-2 divide-y divide-[var(--border)] border-y border-[var(--border)]">
@@ -126,10 +126,10 @@ export function ContactInfoCard() {
           <div className="flex items-center justify-between gap-3 py-1">
             <dt className="shrink-0 font-mono text-[12px] text-[var(--text-muted)]">Location</dt>
             <dd className="flex min-w-0 flex-wrap justify-end gap-x-1 text-right text-sm text-[var(--text)]">
-              <span>Kerala, India ·</span>
+              <span>Kozhikode, Kerala ·</span>
               <time
                 role="timer"
-                aria-label="Local time in Kerala"
+                aria-label="Local time in Kozhikode"
                 aria-live="off"
                 className="font-mono tabular-nums"
               >
@@ -138,19 +138,13 @@ export function ContactInfoCard() {
             </dd>
           </div>
 
-          <div className="flex items-center justify-between gap-3 py-1">
-            <dt className="shrink-0 font-mono text-[12px] text-[var(--text-muted)]">
-              Response time
-            </dt>
-            <dd className="text-right text-sm text-[var(--text)]">Usually within a few days</dd>
-          </div>
         </dl>
 
         <div className="mt-2">
           <p className="text-[12px] text-[var(--text-muted)]">
-            How I can help
+            Areas I can help with
           </p>
-          <ul className="flex flex-wrap gap-1.5" aria-label="How I can help">
+          <ul className="flex flex-wrap gap-1.5" aria-label="Areas I can help with">
             {services.map((service) => (
               <li
                 key={service}

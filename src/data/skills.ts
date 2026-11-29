@@ -16,7 +16,7 @@ export const skillGroups = [
     items: ['Node.js', 'Express', 'REST APIs', 'PostgreSQL', 'Supabase', 'Auth flows'],
   },
   {
-    title: 'Product & Workflow',
+    title: 'Product and workflow',
     icon: 'product',
     items: ['UI systems', 'Component architecture', 'Performance tuning', 'Agile delivery', 'Debugging', 'Testing'],
   },

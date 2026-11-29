@@ -3,8 +3,6 @@ import { afterEach, beforeEach, vi } from 'vitest';
 import { Navigation } from '@/components/ui/Navigation';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
 
-const originalScrollIntoView = Element.prototype.scrollIntoView;
-
 beforeEach(() => {
   window.history.replaceState(null, '', '/');
   vi.stubGlobal(
@@ -15,21 +13,9 @@ beforeEach(() => {
       disconnect() {}
     },
   );
-  Object.defineProperty(Element.prototype, 'scrollIntoView', {
-    configurable: true,
-    value: vi.fn(),
-  });
 });
 
 afterEach(() => {
-  if (originalScrollIntoView) {
-    Object.defineProperty(Element.prototype, 'scrollIntoView', {
-      configurable: true,
-      value: originalScrollIntoView,
-    });
-  } else {
-    Reflect.deleteProperty(Element.prototype, 'scrollIntoView');
-  }
   vi.unstubAllGlobals();
 });
 
@@ -68,25 +54,24 @@ describe('Navigation', () => {
   it('offers the theme toggle in the desktop header and mobile menu', () => {
     renderNavigation();
 
-    expect(screen.getByRole('button', { name: 'Toggle dark mode' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Change theme' })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole('button', { name: 'Toggle mobile navigation' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Toggle navigation menu' }));
     const mobileNavigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
     expect(
-      within(mobileNavigation).getByRole('button', { name: 'Toggle dark mode' }),
+      within(mobileNavigation).getByRole('button', { name: 'Change theme' }),
     ).toBeInTheDocument();
   });
 
-  it('scrolls to and focuses a section from a navigation link', async () => {
-    const scrollIntoView = Element.prototype.scrollIntoView;
+  it('uses a native section anchor and focuses its target', async () => {
     renderNavigation();
 
-    fireEvent.click(screen.getByRole('link', { name: 'About' }));
+    const aboutLink = screen.getByRole('link', { name: 'About' });
+    expect(aboutLink).toHaveAttribute('href', '#about');
+    fireEvent.click(aboutLink);
 
     const section = document.getElementById('about');
     expect(section).toHaveAttribute('tabindex', '-1');
-    expect(window.location.hash).toBe('#about');
-    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth', block: 'start' });
     await waitFor(() => expect(section).toHaveFocus());
   });
 
@@ -125,19 +110,19 @@ describe('Navigation', () => {
 
   it('opens the mobile navigation and returns focus to its trigger after Escape', async () => {
     renderNavigation();
-    const menuButton = screen.getByRole('button', { name: 'Toggle mobile navigation' });
+    const menuButton = screen.getByRole('button', { name: 'Toggle navigation menu' });
 
     menuButton.focus();
     fireEvent.click(menuButton);
     expect(menuButton).toHaveAttribute('aria-expanded', 'true');
-    expect(screen.getByRole('dialog', { name: 'Site navigation' })).toBeInTheDocument();
+    expect(screen.getByRole('dialog', { name: 'Navigation' })).toBeInTheDocument();
 
-    fireEvent.keyDown(screen.getByRole('dialog', { name: 'Site navigation' }), {
+    fireEvent.keyDown(screen.getByRole('dialog', { name: 'Navigation' }), {
       key: 'Escape',
     });
 
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: 'Site navigation' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog', { name: 'Navigation' })).not.toBeInTheDocument();
       expect(menuButton).toHaveAttribute('aria-expanded', 'false');
     });
     expect(menuButton).toHaveFocus();
@@ -145,15 +130,16 @@ describe('Navigation', () => {
 
   it('closes the mobile navigation after selecting a section', async () => {
     renderNavigation();
-    const menuButton = screen.getByRole('button', { name: 'Toggle mobile navigation' });
+    const menuButton = screen.getByRole('button', { name: 'Toggle navigation menu' });
 
     fireEvent.click(menuButton);
     const mobileNavigation = screen.getByRole('navigation', { name: 'Mobile navigation' });
-    fireEvent.click(within(mobileNavigation).getByRole('link', { name: 'About' }));
+    const aboutLink = within(mobileNavigation).getByRole('link', { name: 'About' });
+    expect(aboutLink).toHaveAttribute('href', '#about');
+    fireEvent.click(aboutLink);
 
-    expect(window.location.hash).toBe('#about');
     await waitFor(() => {
-      expect(screen.queryByRole('dialog', { name: 'Site navigation' })).not.toBeInTheDocument();
+      expect(screen.queryByRole('dialog', { name: 'Navigation' })).not.toBeInTheDocument();
       expect(menuButton).toHaveAttribute('aria-expanded', 'false');
     });
   });

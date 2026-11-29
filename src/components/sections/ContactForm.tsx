@@ -64,7 +64,7 @@ export function ContactForm() {
         return;
       }
 
-      const message = 'Message sent — I will get back to you soon.';
+      const message = 'Message sent';
       setSubmissionState('success');
       setFeedbackMessage(message);
       toast.success(message);
@@ -112,13 +112,14 @@ export function ContactForm() {
         type="text"
         tabIndex={-1}
         autoComplete="off"
+        readOnly
         aria-hidden="true"
         className="absolute -left-[10000px] h-px w-px overflow-hidden"
       />
       <div className="grid gap-5 md:grid-cols-2">
         <div>
           <label htmlFor="name" className="mb-2 block text-sm text-[var(--text-muted)]">
-            Your name
+            Name
           </label>
           <input
             id="name"
@@ -129,7 +130,7 @@ export function ContactForm() {
             aria-invalid={Boolean(form.formState.errors.name)}
             aria-describedby={form.formState.errors.name ? 'name-error' : undefined}
             className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--accent-foreground)]/40"
-            placeholder="Your name"
+            placeholder="Name"
           />
           {form.formState.errors.name && (
             <ValidationMessage
@@ -141,7 +142,7 @@ export function ContactForm() {
 
         <div>
           <label htmlFor="email" className="mb-2 block text-sm text-[var(--text-muted)]">
-            Email address
+            Email
           </label>
           <input
             id="email"
@@ -176,7 +177,7 @@ export function ContactForm() {
             aria-invalid={Boolean(form.formState.errors.message)}
             aria-describedby={form.formState.errors.message ? 'message-error' : undefined}
             className="w-full rounded-lg border border-[var(--border-control)] bg-[var(--surface)] px-4 py-3 text-[var(--text)] transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent-foreground)] focus-visible:ring-2 focus-visible:ring-[var(--accent-foreground)]/40"
-            placeholder="Share a little about the role, product, or problem."
+            placeholder="Tell me about the role or project"
           />
           {form.formState.errors.message && (
             <ValidationMessage
@@ -212,7 +213,7 @@ export function ContactForm() {
               : 'text-[var(--text-muted)]'
           } md:col-span-2`}
         >
-          {form.formState.isSubmitting ? 'Sending your message…' : feedbackMessage}
+          {form.formState.isSubmitting ? 'Sending message…' : feedbackMessage}
         </p>
       </div>
     </form>

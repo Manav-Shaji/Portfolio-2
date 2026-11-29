@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from 'next';
 import { Inter, Geist_Mono } from 'next/font/google';
 import { Analytics } from '@vercel/analytics/next';
+import { profile, site } from '@/data/site';
 import { getMetadataBase } from '@/lib/metadata';
 import { THEME_PREFERENCE_STORAGE_KEY } from '@/lib/theme';
 import { ThemeProvider } from '@/components/ui/ThemeProvider';
@@ -20,9 +21,17 @@ const geistMono = Geist_Mono({
 
 const configuredSiteUrl = process.env.NEXT_PUBLIC_SITE_URL;
 const metadataBase = getMetadataBase(configuredSiteUrl, process.env.NODE_ENV);
-const siteTitle = 'Manav Shaji | Full-Stack Developer';
+const siteTitle = 'Manav Shaji | Frontend and full-stack developer';
 const siteDescription =
-  'Developer portfolio for Manav Shaji, focusing on frontend and full-stack product engineering.';
+  'Portfolio of Manav Shaji, a frontend and full-stack developer based in Kozhikode, Kerala.';
+const personSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  jobTitle: profile.role,
+  ...(metadataBase ? { url: metadataBase.origin } : {}),
+  sameAs: site.socials.map((social) => social.href),
+};
 const themeInitializationScript = `(() => {
   let preference = 'system';
   try {
@@ -86,7 +95,10 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: '#050505',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#f7f7f4' },
+    { media: '(prefers-color-scheme: dark)', color: '#050505' },
+  ],
   colorScheme: 'dark light',
 };
 
@@ -101,6 +113,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeInitializationScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(personSchema).replace(/</g, '\\u003c'),
+          }}
+        />
       </head>
       <body className="min-h-screen bg-[var(--bg)] text-[var(--text)] antialiased">
         <ThemeProvider>{children}</ThemeProvider>

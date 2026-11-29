@@ -44,7 +44,7 @@
   --color-muted-foreground: var(--muted-foreground);
   --color-accent: var(--surface-raised);
   --color-accent-foreground: var(--text);
-  --color-destructive: var(--text-muted);
+  --color-destructive: var(--error-foreground);
   --color-border: var(--border);
   --color-input: var(--input);
   --color-ring: var(--ring);

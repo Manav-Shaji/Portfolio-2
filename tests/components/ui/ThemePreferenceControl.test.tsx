@@ -42,10 +42,10 @@ describe('ThemePreferenceControl', () => {
       </ThemeProvider>,
     );
 
-    const toggle = screen.getByRole('button', { name: 'Toggle dark mode' });
+    const toggle = screen.getByRole('button', { name: 'Change theme' });
 
     expect(toggle).toHaveAttribute('aria-pressed', 'false');
-    expect(toggle).toHaveAttribute('title', 'System preference; click to use dark theme');
+    expect(toggle).toHaveAttribute('title', 'System theme; switch to dark');
     expect(toggle).toHaveClass('min-h-11', 'min-w-11');
     expect(document.documentElement).toHaveAttribute('data-theme', 'light');
   });
@@ -57,7 +57,7 @@ describe('ThemePreferenceControl', () => {
       </ThemeProvider>,
     );
 
-    const toggle = screen.getByRole('button', { name: 'Toggle dark mode' });
+    const toggle = screen.getByRole('button', { name: 'Change theme' });
     fireEvent.click(toggle);
 
     expect(localStorage.getItem('portfolio-theme-preference')).toBe('dark');
@@ -82,7 +82,7 @@ describe('ThemePreferenceControl', () => {
 
     expect(document.documentElement).toHaveAttribute('data-theme', 'light');
 
-    const toggle = screen.getByRole('button', { name: 'Toggle dark mode' });
+    const toggle = screen.getByRole('button', { name: 'Change theme' });
     systemPrefersDark = true;
     act(() => mediaQuery.dispatchEvent(new Event('change')));
 
@@ -100,7 +100,7 @@ describe('ThemePreferenceControl', () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByRole('button', { name: 'Toggle dark mode' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Change theme' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
@@ -117,7 +117,7 @@ describe('ThemePreferenceControl', () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByRole('button', { name: 'Toggle dark mode' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Change theme' })).toHaveAttribute(
       'aria-pressed',
       'false',
     );
@@ -135,13 +135,13 @@ describe('ThemePreferenceControl', () => {
       </ThemeProvider>,
     );
 
-    expect(screen.getByRole('button', { name: 'Toggle dark mode' })).toHaveAttribute(
+    expect(screen.getByRole('button', { name: 'Change theme' })).toHaveAttribute(
       'aria-pressed',
       'true',
     );
     expect(
-      screen.getByRole('button', { name: 'Toggle dark mode' }),
-    ).toHaveAttribute('title', 'System preference; click to use light theme');
+      screen.getByRole('button', { name: 'Change theme' }),
+    ).toHaveAttribute('title', 'System theme; switch to light');
     expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
   });
 });

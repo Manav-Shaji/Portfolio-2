@@ -44,7 +44,7 @@ export function ProfileCard({ image }: Props) {
       // eslint-disable-next-line @next/next/no-img-element
       <img
         src={image}
-        alt="Portrait of Manav Shaji"
+        alt="Manav Shaji"
         className="h-full w-full object-cover"
         onError={() => setImageFailed(true)}
       />
@@ -82,7 +82,7 @@ export function ProfileCard({ image }: Props) {
             {profile.name}
           </span>
           <span className="mt-4 inline-flex min-h-11 items-center rounded-md border border-[var(--border)] bg-[var(--surface)] px-4 text-sm text-[var(--text)]">
-            Tap to read more
+            View profile
           </span>
         </span>
       </motion.button>
@@ -111,7 +111,6 @@ export function ProfileCard({ image }: Props) {
               </span>
 
               <section
-                data-lenis-prevent
                 className="min-h-0 overflow-y-auto p-6 sm:p-8"
               >
                 <motion.div
@@ -178,7 +177,7 @@ export function ProfileCard({ image }: Props) {
                       <a
                         href={site.resumeUrl}
                         download
-                        className="inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
+                        className="mint-cta inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
                       >
                         Download resume
                       </a>

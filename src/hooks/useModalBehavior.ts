@@ -1,5 +1,4 @@
 import { useEffect, type RefObject } from 'react';
-import { lockLenisForModal } from '@/lib/scroll';
 
 let bodyScrollLocks = 0;
 let previousBodyOverflow: string | null = null;
@@ -45,7 +44,6 @@ export function useModalBehavior({
 
     const trigger = triggerRef.current;
     const releaseBodyLock = lockBodyScroll();
-    const releaseLenisLock = lockLenisForModal();
 
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
@@ -92,7 +90,6 @@ export function useModalBehavior({
     return () => {
       document.removeEventListener('keydown', handleKeyDown);
       releaseBodyLock();
-      releaseLenisLock();
 
       trigger?.focus();
     };

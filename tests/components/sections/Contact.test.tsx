@@ -19,25 +19,29 @@ beforeEach(() => {
 
 afterEach(() => {
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 describe('Contact', () => {
   it('renders the contact information and form', () => {
+    vi.stubEnv('GMAIL_USER', 'sender@gmail.test');
+    vi.stubEnv('GMAIL_APP_PASSWORD', 'configured');
+    vi.stubEnv('CONTACT_EMAIL', 'recipient@example.test');
     render(<Contact />);
 
     const card = within(screen.getByRole('article', { name: 'Contact details' }));
     expect(screen.getByRole('heading', { name: 'Contact' })).toBeInTheDocument();
-    expect(card.getByText('Open to full-time roles · 2026')).toBeInTheDocument();
+    expect(card.getByText('Seeking full-time roles · 2026')).toBeInTheDocument();
     expect(card.getByRole('link', { name: site.email })).toHaveAttribute(
       'href',
       `mailto:${site.email}`,
     );
     expect(card.getByRole('button', { name: 'Copy email address' })).toBeInTheDocument();
     expect(card.queryByRole('group', { name: 'Social links' })).not.toBeInTheDocument();
-    expect(card.getByRole('timer', { name: 'Local time in Kerala' })).toHaveTextContent(
+    expect(card.getByRole('timer', { name: 'Local time in Kozhikode' })).toHaveTextContent(
       /^(?:--:--|(?:1[0-2]|[1-9]):[0-5]\d [AP]M) IST$/,
     );
-    expect(card.getByText('Usually within a few days')).toBeInTheDocument();
+    expect(card.queryByText('Usually within a few days')).not.toBeInTheDocument();
     expect(site.resumeUrl).toBe('/Resume.pdf');
     if (site.resumeUrl !== null) {
       const resumeLink = card.getByRole('link', { name: 'Download resume' });
@@ -47,6 +51,40 @@ describe('Contact', () => {
       expect(card.queryByRole('link', { name: 'Download resume' })).not.toBeInTheDocument();
     }
   });
+
+  it.each(['GMAIL_USER', 'GMAIL_APP_PASSWORD', 'CONTACT_EMAIL'])(
+    'offers a direct email link when %s is missing',
+    (missingVariable) => {
+      vi.stubEnv('GMAIL_USER', 'sender@gmail.test');
+      vi.stubEnv('GMAIL_APP_PASSWORD', 'configured');
+      vi.stubEnv('CONTACT_EMAIL', 'recipient@example.test');
+      vi.stubEnv(missingVariable, '');
+      render(<Contact />);
+
+      expect(screen.getByRole('link', { name: 'Send an email directly' })).toHaveAttribute(
+        'href',
+        `mailto:${site.email}`,
+      );
+      expect(screen.queryByRole('button', { name: 'Send message' })).not.toBeInTheDocument();
+    },
+  );
+
+  it.each(['GMAIL_USER', 'CONTACT_EMAIL'])(
+    'offers a direct email link when %s is invalid',
+    (invalidVariable) => {
+      vi.stubEnv('GMAIL_USER', 'sender@gmail.test');
+      vi.stubEnv('GMAIL_APP_PASSWORD', 'configured');
+      vi.stubEnv('CONTACT_EMAIL', 'recipient@example.test');
+      vi.stubEnv(invalidVariable, 'invalid');
+      render(<Contact />);
+
+      expect(screen.getByRole('link', { name: 'Send an email directly' })).toHaveAttribute(
+        'href',
+        `mailto:${site.email}`,
+      );
+      expect(screen.queryByRole('button', { name: 'Send message' })).not.toBeInTheDocument();
+    },
+  );
 
   it('copies the contact email and confirms success with a toast', async () => {
     const clipboard = { writeText: vi.fn().mockResolvedValue(undefined) };
@@ -81,8 +119,8 @@ describe('Contact', () => {
     render(<ContactForm />);
     const form = within(screen.getByRole('button', { name: 'Send message' }).closest('form')!);
 
-    fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Manav Shaji' } });
-    fireEvent.change(form.getByLabelText('Email address'), { target: { value: 'manav@example.com' } });
+    fireEvent.change(form.getByLabelText('Name'), { target: { value: 'Manav Shaji' } });
+    fireEvent.change(form.getByLabelText('Email'), { target: { value: 'manav@example.com' } });
     fireEvent.change(form.getByLabelText('Message'), {
       target: { value: 'I would like to discuss a role.' },
     });
@@ -102,20 +140,34 @@ describe('Contact', () => {
         }),
       );
       expect(toast.success).toHaveBeenCalledWith(
-        'Message sent — I will get back to you soon.',
+        'Message sent',
       );
-      expect(form.getByLabelText('Your name')).toHaveValue('');
-      expect(form.getByLabelText('Email address')).toHaveValue('');
+      expect(form.getByLabelText('Name')).toHaveValue('');
+      expect(form.getByLabelText('Email')).toHaveValue('');
       expect(form.getByLabelText('Message')).toHaveValue('');
       expect(screen.getByRole('button', { name: 'Message sent' })).toBeDisabled();
       expect(screen.getByRole('status')).toHaveTextContent(
-        'Message sent — I will get back to you soon.',
+        'Message sent',
       );
     });
 
-    fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Manav' } });
+    fireEvent.change(form.getByLabelText('Name'), { target: { value: 'Manav' } });
     expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled();
     expect(screen.getByRole('status')).toBeEmptyDOMElement();
+  });
+
+  it('keeps the registered honeypot empty and read-only to prevent autofill', () => {
+    render(<ContactForm />);
+    const formElement = screen
+      .getByRole('button', { name: 'Send message' })
+      .closest('form');
+    const honeypot = formElement?.elements.namedItem('company_url');
+
+    expect(honeypot).toHaveProperty('value', '');
+    expect(honeypot).toHaveProperty('readOnly', true);
+    expect(honeypot).toHaveAttribute('autoComplete', 'off');
+    expect(honeypot).toHaveAttribute('tabindex', '-1');
+    expect(honeypot).toHaveAttribute('aria-hidden', 'true');
   });
 
   it('shows a failure message and keeps entered values when delivery fails', async () => {
@@ -130,8 +182,8 @@ describe('Contact', () => {
     render(<ContactForm />);
     const form = within(screen.getByRole('button', { name: 'Send message' }).closest('form')!);
 
-    fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Manav Shaji' } });
-    fireEvent.change(form.getByLabelText('Email address'), { target: { value: 'manav@example.com' } });
+    fireEvent.change(form.getByLabelText('Name'), { target: { value: 'Manav Shaji' } });
+    fireEvent.change(form.getByLabelText('Email'), { target: { value: 'manav@example.com' } });
     fireEvent.change(form.getByLabelText('Message'), {
       target: { value: 'I would like to discuss a role.' },
     });
@@ -149,16 +201,16 @@ describe('Contact', () => {
         'text-[var(--error-foreground)]',
       );
     });
-    expect(form.getByLabelText('Your name')).toHaveValue('Manav Shaji');
-    expect(form.getByLabelText('Email address')).toHaveValue('manav@example.com');
+    expect(form.getByLabelText('Name')).toHaveValue('Manav Shaji');
+    expect(form.getByLabelText('Email')).toHaveValue('manav@example.com');
     expect(form.getByLabelText('Message')).toHaveValue('I would like to discuss a role.');
   });
 
   it('associates validation errors with fields and exposes their limits', async () => {
     render(<ContactForm />);
 
-    const name = screen.getByLabelText('Your name');
-    const email = screen.getByLabelText('Email address');
+    const name = screen.getByLabelText('Name');
+    const email = screen.getByLabelText('Email');
     const message = screen.getByLabelText('Message');
 
     expect(name).toHaveAttribute('maxLength', '100');
@@ -178,16 +230,16 @@ describe('Contact', () => {
     await waitFor(() => {
       expect(name).toHaveAttribute('aria-invalid', 'true');
       expect(name).toHaveAttribute('aria-describedby', 'name-error');
-      expect(screen.getByText('Please enter your name.')).toHaveAttribute('id', 'name-error');
+      expect(screen.getByText('Enter your name')).toHaveAttribute('id', 'name-error');
       expect(email).toHaveAttribute('aria-invalid', 'true');
       expect(email).toHaveAttribute('aria-describedby', 'email-error');
-      expect(screen.getByText('Please enter a valid email.')).toHaveAttribute('id', 'email-error');
+      expect(screen.getByText('Enter a valid email address')).toHaveAttribute('id', 'email-error');
       expect(message).toHaveAttribute('aria-invalid', 'true');
       expect(message).toHaveAttribute('aria-describedby', 'message-error');
       expect(
-        screen.getByText('Tell me a bit more about your project or role.'),
+        screen.getByText('Add a few details about the role or project'),
       ).toHaveAttribute('id', 'message-error');
-      expect(screen.getByText('Please enter your name.')).toHaveClass(
+      expect(screen.getByText('Enter your name')).toHaveClass(
         'text-[var(--error-foreground)]',
       );
       expect(screen.getAllByRole('alert')).toHaveLength(3);
@@ -269,8 +321,8 @@ describe('Contact', () => {
     render(<ContactForm />);
     const form = within(screen.getByRole('button', { name: 'Send message' }).closest('form')!);
 
-    fireEvent.change(form.getByLabelText('Your name'), { target: { value: 'Manav Shaji' } });
-    fireEvent.change(form.getByLabelText('Email address'), { target: { value: 'manav@example.com' } });
+    fireEvent.change(form.getByLabelText('Name'), { target: { value: 'Manav Shaji' } });
+    fireEvent.change(form.getByLabelText('Email'), { target: { value: 'manav@example.com' } });
     fireEvent.change(form.getByLabelText('Message'), {
       target: { value: 'I would like to discuss a role.' },
     });
@@ -278,7 +330,7 @@ describe('Contact', () => {
 
     const pendingButton = await screen.findByRole('button', { name: 'Sending message…' });
     expect(pendingButton).toBeDisabled();
-    expect(screen.getByRole('status')).toHaveTextContent('Sending your message…');
+    expect(screen.getByRole('status')).toHaveTextContent('Sending message…');
     fireEvent.click(pendingButton);
     fireEvent.submit(pendingButton.closest('form')!);
     fireEvent.submit(pendingButton.closest('form')!);

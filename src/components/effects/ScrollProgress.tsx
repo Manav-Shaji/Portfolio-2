@@ -24,13 +24,11 @@ export function ScrollProgress() {
     };
 
     window.addEventListener('scroll', updateProgress, { passive: true });
-    window.addEventListener('lenis-scroll', updateProgress);
     window.addEventListener('resize', updateProgress, { passive: true });
     updateProgress();
 
     return () => {
       window.removeEventListener('scroll', updateProgress);
-      window.removeEventListener('lenis-scroll', updateProgress);
       window.removeEventListener('resize', updateProgress);
       if (progressFrame !== null) window.cancelAnimationFrame(progressFrame);
     };
