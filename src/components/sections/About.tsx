@@ -8,12 +8,12 @@ export function About() {
   return (
     <section id="about" className="py-[var(--section-space)]">
       <div className="mb-10 flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
-        <h2 className="section-title font-semibold text-[var(--text)]">
+        <h1 className="section-title font-semibold text-[var(--text)]">
           <span className="section-index" aria-hidden="true">
             01 —{' '}
           </span>
           <span className="section-title-word">About</span>
-        </h2>
+        </h1>
       </div>
       <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr]">
         <div>

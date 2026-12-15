@@ -1,6 +1,10 @@
 export const navItems = [
-  { id: 'about', label: 'About' },
-  { id: 'work', label: 'Work' },
-  { id: 'skills', label: 'Skills' },
-  { id: 'contact', label: 'Contact' },
+  { href: '/about', label: 'About' },
+  { href: '/work', label: 'Work' },
+  { href: '/skills', label: 'Skills' },
+  { href: '/contact', label: 'Contact' },
 ] as const;
+
+export function isActivePath(pathname: string, href: string): boolean {
+  return pathname === href;
+}

@@ -31,12 +31,10 @@ For local email delivery, copy `.env.example` to `.env` only if you do not alrea
 | `npm run build` | Create a production build |
 | `npm run start` | Serve the production build |
 | `npm run lint` | Run ESLint |
-| `npm test` | Run the Vitest suite |
-| `npm run test:watch` | Run Vitest in watch mode |
 
 ## Contact form and email
 
-The `/api/contact` route validates submissions and enforces a request-size limit, honeypot, rate limit, HTML escaping, and an email-delivery timeout. Automated tests mock Nodemailer; they do not send email.
+The `/api/contact` route validates submissions and enforces a request-size limit, honeypot, rate limit, HTML escaping, and an email-delivery timeout.
 
 To enable delivery:
 
@@ -57,7 +55,7 @@ For local development, copy `.env.example` to `.env` only if you do not already 
 
 In Vercel, add the same required mail variables to **Production** and **Preview** separately. Add `NEXT_PUBLIC_SITE_URL` with the appropriate public origin for each environment and configure both Upstash variables to retain a shared rate limit. Do not expose the Gmail App Password or Upstash token through `NEXT_PUBLIC_` variables. Redeploy after changing environment variables.
 
-To test the contact form, run `npm run dev`, submit a valid message, and verify that it reaches `CONTACT_EMAIL` with the visitor's address as Reply-To. Automated tests mock SMTP and never send email. Gmail may apply account sending limits or security policies; verify the account's current restrictions if delivery fails.
+To test the contact form, run `npm run dev`, submit a valid message, and verify that it reaches `CONTACT_EMAIL` with the visitor's address as Reply-To. Gmail may apply account sending limits or security policies; verify the account's current restrictions if delivery fails.
 
 ### Rate-limit note
 
@@ -92,10 +90,4 @@ src/
 ├── hooks/         # Media and motion-preference hooks
 ├── lib/           # Contact, metadata, theme, and asset helpers
 └── styles/        # Design tokens and global/component styles
-tests/
-├── app/           # Page tests
-├── components/    # React section and UI tests
-└── hooks/         # Hook tests
 ```
-
-React component and hook tests live in `tests/`; API and utility `.test.ts` files remain beside their implementations.

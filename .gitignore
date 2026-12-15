@@ -10,9 +10,6 @@ out/
 dist/
 *.tsbuildinfo
 
-# Test outputs
-coverage/
-
 # Development
 .env*
 .env.local

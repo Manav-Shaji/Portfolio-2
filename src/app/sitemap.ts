@@ -8,5 +8,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
   );
   if (!metadataBase) return [];
 
-  return [{ url: metadataBase.origin }];
+  return [
+    { url: metadataBase.origin },
+    { url: new URL('/about', metadataBase).toString() },
+    { url: new URL('/work', metadataBase).toString() },
+    { url: new URL('/skills', metadataBase).toString() },
+    { url: new URL('/contact', metadataBase).toString() },
+  ];
 }

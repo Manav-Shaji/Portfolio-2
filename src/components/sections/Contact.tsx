@@ -65,7 +65,7 @@ export function Contact() {
       className="pt-0 pb-[var(--section-space)]"
     >
       <div className="mb-10 flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
-        <h2
+        <h1
           id="contact-heading"
           aria-label="Contact"
           className="section-title font-semibold text-[var(--text)]"
@@ -74,7 +74,7 @@ export function Contact() {
             04 —{' '}
           </span>
           <span className="section-title-word">Contact</span>
-        </h2>
+        </h1>
       </div>
       <div className="mx-auto w-full max-w-5xl">
         <div

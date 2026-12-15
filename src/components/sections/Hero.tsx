@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
+import Link from 'next/link';
 import { Marquee } from '@/components/ui/Marquee';
 import { SocialLinks } from '@/components/ui/SocialLinks';
 import { site } from '@/data/site';
@@ -22,20 +23,20 @@ export function Hero() {
 
           <div className="max-w-[56ch]">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <a
-                href="#work"
+              <Link
+                href="/work"
                 className="mint-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)] active:bg-[var(--accent)]"
               >
                 View projects
                 <ArrowUpRight className="h-4 w-4" />
-              </a>
-              <a
-                href="#contact"
+              </Link>
+              <Link
+                href="/contact"
                 className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border)] px-5 py-3 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--text-muted)] hover:bg-[var(--surface)] active:bg-[var(--surface-raised)]"
               >
                 Let’s talk
                 <Mail className="h-4 w-4" />
-              </a>
+              </Link>
             </div>
 
             <div className="mt-8 flex flex-wrap items-center gap-4">

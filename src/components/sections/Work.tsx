@@ -18,13 +18,13 @@ export function Work() {
   return (
     <section id="work" className="pt-0 pb-[var(--section-space)]">
       <div className="mb-12 flex items-end justify-between gap-4 border-b border-[var(--border)] pb-4">
-        <h2
+        <h1
           aria-label="Work"
           className="section-title font-semibold text-[var(--text)]"
         >
           <span className="section-index" aria-hidden="true">02 — </span>
           <span className="section-title-word">Work</span>
-        </h2>
+        </h1>
         <span className="hidden text-sm text-[var(--text-muted)] sm:block">
           Selected project work
         </span>
