@@ -49,25 +49,24 @@ export function SkillsTabs() {
 
       {skillGroups.map((group) => (
         <TabsContent key={group.title} value={group.title}>
-          {selectedGroup === group.title && (
-            <ul
-              aria-label={`${group.title} skills`}
-              className="grid border-t border-[var(--border)] sm:grid-cols-2"
-            >
-              {group.items.map((item) => (
-                <li
-                  key={item}
-                  className="flex min-h-14 items-center gap-3 border-b border-[var(--border)] px-0 py-4 text-sm text-[var(--text-muted)]"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--text-muted)]"
-                  />
-                  {item}
-                </li>
-              ))}
-            </ul>
-          )}
+          <p className="mb-5 max-w-[60ch] leading-7">{group.description}</p>
+          <ul
+            aria-label={`${group.title} skills`}
+            className="grid border-t border-[var(--border)] sm:grid-cols-2"
+          >
+            {group.items.map((item) => (
+              <li
+                key={item}
+                className="flex min-h-14 items-center gap-3 border-b border-[var(--border)] px-0 py-4 text-sm text-[var(--text-muted)]"
+              >
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--accent-foreground)]"
+                />
+                {item}
+              </li>
+            ))}
+          </ul>
         </TabsContent>
       ))}
     </Tabs>

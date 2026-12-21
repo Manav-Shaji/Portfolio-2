@@ -1,5 +1,5 @@
 import { ProfileCard } from './ProfileCard';
-import { aboutStatement, introStats } from '@/data/site';
+import { aboutInterests, aboutStatement, introStats } from '@/data/site';
 import { getProfileImage } from '@/lib/profileImage';
 
 export function About() {
@@ -15,22 +15,10 @@ export function About() {
           <span className="section-title-word">About</span>
         </h1>
       </div>
-      <div className="grid gap-12 md:grid-cols-[1.1fr_0.9fr]">
-        <div>
-          <p className="max-w-xl text-lg leading-8 text-[var(--text-muted)]">
-            {aboutStatement}
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4 border-t border-[var(--border)] pt-4 text-sm text-[var(--text-muted)]">
-            <span className="border-l border-[var(--border)] pl-3">
-              Performance-aware
-            </span>
-            <span className="border-l border-[var(--border)] pl-3">
-              Accessible UI
-            </span>
-            <span className="border-l border-[var(--border)] pl-3">
-              Practical engineering
-            </span>
-          </div>
+      <div className="grid items-center gap-8 md:grid-cols-[1.1fr_0.9fr] md:gap-12">
+        <div className="max-w-xl space-y-5">
+          <p className="text-xl leading-8 sm:text-2xl sm:leading-9">{aboutStatement}</p>
+          <p className="leading-7 text-[var(--text-muted)]">{aboutInterests}</p>
         </div>
 
         <ProfileCard image={profileImage} />

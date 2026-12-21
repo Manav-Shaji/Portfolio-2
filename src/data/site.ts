@@ -4,7 +4,7 @@ const linkedin = 'https://www.linkedin.com/in/manavshaji/';
 
 export const introStats = [
   ['MCA graduate', '2026'],
-  ['Focus', 'Full-Stack Developer'],
+  ['Current training', 'MERN stack'],
   ['Based in', 'Kozhikode, Kerala'],
 ];
 
@@ -14,13 +14,16 @@ export const profile = {
 } as const;
 
 export const focusPoints = [
-  'I build responsive interfaces with attention to usability and detail.',
-  'I connect interface work to backend data flows and production needs.',
-  'I use clear structure and iteration to improve how features fit together.',
+  'Designing forms that work on small screens and with a keyboard.',
+  'Connecting React components to Express routes.',
+  'Handling slow requests and showing useful error messages.',
 ] as const;
 
 export const aboutStatement =
-  'I work across full-stack features, from interface details to the data flows behind them. I aim for usable interfaces and practical implementation.';
+  'I’m Manav Shaji, a developer based in Kozhikode, Kerala. I’ve completed my MCA and I’m currently training in the MERN stack.';
+
+export const aboutInterests =
+  'I enjoy building a feature from the first tap to the API response. With a form, for example, I like figuring out how to make it easy to fill in on a phone, validate the data on the server and help someone recover if a request fails.';
 
 const siteData = {
   email: 'manav.shaji.m@gmail.com',

@@ -99,14 +99,6 @@
   letter-spacing: -0.035em;
 }
 
-.hero-accent {
-  color: var(--accent-foreground);
-  font-family: inherit;
-  font-style: normal;
-  font-weight: 500;
-  letter-spacing: -0.025em;
-}
-
 .section-title {
   font-size: var(--text-section);
   line-height: 1.15;
@@ -120,63 +112,6 @@
   font-weight: 400;
   letter-spacing: 0;
   vertical-align: 0.18em;
-}
-
-.hero-engineering-map {
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
-}
-
-.engineering-map-header,
-.engineering-map-row {
-  display: grid;
-  grid-template-columns: 48px 1fr;
-  align-items: center;
-}
-
-.engineering-map-header {
-  grid-template-columns: 1fr auto;
-  min-height: 44px;
-  border-bottom: 1px solid var(--border);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.engineering-map-row {
-  min-height: 80px;
-  border-bottom: 1px solid var(--border);
-}
-
-.engineering-map-row:last-child {
-  border-bottom: 0;
-}
-
-.engineering-map-index {
-  align-self: stretch;
-  display: flex;
-  align-items: center;
-  border-right: 1px solid var(--border);
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
-}
-
-.engineering-map-row > div {
-  padding: 16px;
-}
-
-.engineering-map-row p {
-  margin: 0 0 4px;
-  color: var(--text);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.engineering-map-row div span {
-  color: var(--text-muted);
-  font-family: var(--font-mono);
-  font-size: 12px;
 }
 
 .project-grid {

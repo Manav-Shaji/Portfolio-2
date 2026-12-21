@@ -1,6 +1,7 @@
 'use client';
 
 import { useCallback, useId, useRef, useState, useSyncExternalStore } from 'react';
+import Image from 'next/image';
 import { createPortal } from 'react-dom';
 import { motion } from 'motion/react';
 import { X } from 'lucide-react';
@@ -15,9 +16,6 @@ type Props = {
 const subscribeToMount = () => () => {};
 const getClientSnapshot = () => true;
 const getServerSnapshot = () => false;
-const placeholderStyle = {
-  background: 'var(--surface-raised)',
-};
 
 export function ProfileCard({ image }: Props) {
   const [isOpen, setIsOpen] = useState(false);
@@ -49,15 +47,7 @@ export function ProfileCard({ image }: Props) {
         onError={() => setImageFailed(true)}
       />
     ) : (
-      <span
-        aria-hidden="true"
-        className="flex h-full w-full items-center justify-center"
-        style={placeholderStyle}
-      >
-        <span className="font-mono text-6xl font-medium text-[var(--accent-foreground)]">
-          MS
-        </span>
-      </span>
+      <Image src="/avatar.svg" alt="" width={240} height={240} className="h-full w-full object-contain" />
     );
 
   return (
@@ -69,12 +59,12 @@ export function ProfileCard({ image }: Props) {
         layoutId={layoutId}
         onClick={() => setIsOpen(true)}
         transition={{ duration: transitionDuration, ease: 'easeOut' }}
-        className="group relative z-[1] block h-72 w-full cursor-pointer overflow-hidden text-left transition-colors hover:bg-[var(--surface)] active:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-foreground)]"
+        className="group relative z-[1] flex w-full flex-wrap items-center justify-center gap-5 p-5 cursor-pointer overflow-hidden text-left transition-colors hover:bg-[var(--surface)] active:bg-[var(--surface-raised)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-foreground)]"
       >
-        <span className="absolute inset-0 block bg-[var(--surface-raised)]">
+        <span className="block size-32">
           {portrait}
         </span>
-        <span className="absolute inset-x-0 bottom-0 flex flex-col items-start p-5 sm:p-6">
+        <span className="flex flex-col items-center">
           <span className="text-xs text-[var(--text-muted)]">
             {profile.role}
           </span>
@@ -104,9 +94,9 @@ export function ProfileCard({ image }: Props) {
               tabIndex={-1}
               layoutId={layoutId}
               transition={{ duration: transitionDuration, ease: 'easeOut' }}
-              className="relative grid h-[min(85dvh,48rem)] w-full max-w-5xl grid-rows-[16rem_minmax(0,1fr)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] md:grid-cols-2 md:grid-rows-1"
+              className="relative grid h-[min(85dvh,48rem)] w-full max-w-5xl grid-rows-[min(12rem,30dvh)_minmax(0,1fr)] overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] md:grid-cols-2 md:grid-rows-1"
             >
-              <span className="block min-h-0 overflow-hidden bg-[var(--surface-raised)]">
+              <span className="block min-h-0 overflow-hidden bg-[var(--surface-raised)] p-5">
                 {portrait}
               </span>
 
@@ -179,7 +169,7 @@ export function ProfileCard({ image }: Props) {
                         download
                         className="mint-cta inline-flex min-h-11 items-center rounded-lg bg-[var(--accent)] px-4 text-sm font-medium text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)]"
                       >
-                        Download resume
+                        Download résumé
                       </a>
                     )}
                     <ul

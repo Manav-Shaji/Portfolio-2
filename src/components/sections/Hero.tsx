@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { Marquee } from '@/components/ui/Marquee';
 import { SocialLinks } from '@/components/ui/SocialLinks';
@@ -7,76 +8,48 @@ import { site } from '@/data/site';
 export function Hero() {
   return (
     <>
-      <section className="relative py-[var(--hero-space)]">
-        <div className="grid gap-8 lg:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.85fr)] lg:items-center">
-          <div className="lg:col-span-2">
-            <p className="section-tag mb-6 flex items-center gap-3 text-[var(--text-muted)]">
-              <span className="status-dot inline-flex h-2 w-2 rounded-full bg-[var(--accent-foreground)]" />
-              Seeking full-stack roles
-            </p>
-
-            <h1 className="hero-heading max-w-[18ch] font-semibold text-[var(--text)]">
-               Full-Stack Development
-              <span className="hero-accent block">for responsive web products</span>
-            </h1>
-          </div>
-
-          <div className="max-w-[56ch]">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link
-                href="/work"
-                className="mint-cta inline-flex min-h-11 items-center justify-center gap-2 rounded-lg bg-[var(--accent)] px-5 py-3 text-sm text-[var(--primary-foreground)] transition-colors hover:bg-[var(--accent-hover)] active:bg-[var(--accent)]"
+      <section className="grid grid-cols-[1fr_auto] items-center gap-y-5 py-9 sm:py-[var(--hero-space)] md:gap-x-8">
+        <Image
+          src="/avatar.svg"
+          alt=""
+          width={240}
+          height={240}
+          className="col-start-2 row-start-1 w-16 sm:w-24 md:row-end-4 md:w-48 lg:w-60"
+        />
+        <p className="section-tag col-start-1 row-start-1 flex items-center gap-2 text-[var(--text-muted)]">
+          <span className="status-dot size-2 shrink-0 rounded-full bg-[var(--accent-foreground)]" />
+          Seeking full-stack roles
+        </p>
+        <div className="col-span-full md:col-span-1">
+          <h1 className="hero-heading font-semibold">
+            Hi, I’m <span className="text-[var(--accent-foreground)]">Manav.</span>
+          </h1>
+          <p className="mt-4 max-w-[35ch] text-lg leading-relaxed text-[var(--text-muted)] sm:text-2xl">
+            I build responsive web apps, from the interface to the API.
+          </p>
+        </div>
+        <div className="col-span-full md:col-span-1">
+          <div className="flex flex-wrap items-center gap-2 text-sm font-medium sm:gap-4">
+            {site.resumeUrl && (
+              <a
+                href={site.resumeUrl}
+                className="mint-cta inline-flex min-h-12 items-center justify-center gap-1 rounded-lg bg-[var(--accent)] px-3 hover:bg-[var(--accent-hover)] sm:px-5"
               >
-                View projects
-                <ArrowUpRight className="h-4 w-4" />
-              </Link>
-              <Link
-                href="/contact"
-                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-lg border border-[var(--border)] px-5 py-3 text-sm font-medium text-[var(--text)] transition-colors hover:border-[var(--text-muted)] hover:bg-[var(--surface)] active:bg-[var(--surface-raised)]"
-              >
-                Let’s talk
-                <Mail className="h-4 w-4" />
-              </Link>
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center gap-4">
-              <span className="font-mono text-xs text-[var(--text-muted)]">
-                Profiles
-              </span>
-              <SocialLinks size="md" />
-            </div>
+                View Résumé <ArrowUpRight aria-hidden="true" size={16} />
+              </a>
+            )}
+            <Link
+              href="/contact"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-[var(--border)] px-3 hover:bg-[var(--surface-raised)] sm:px-5"
+            >
+              Contact <Mail aria-hidden="true" size={16} />
+            </Link>
+            <Link href="/work" className="inline-flex min-h-11 items-center gap-1 text-[var(--text-muted)] hover:text-[var(--text)]">
+              View Projects <ArrowUpRight aria-hidden="true" size={15} />
+            </Link>
           </div>
-
-          <div
-            role="group"
-            aria-label="Frontend, application, and data technologies"
-            className="hero-engineering-map w-full lg:max-w-[24rem] lg:justify-self-end"
-          >
-            <div className="engineering-map-header">
-              <span>Development map</span>
-              <span className="font-mono tabular-nums">01—03</span>
-            </div>
-            <div className="engineering-map-row">
-              <span className="engineering-map-index">01</span>
-              <div>
-                <p>Interface</p>
-                <span>React · Next.js · JavaScript</span>
-              </div>
-            </div>
-            <div className="engineering-map-row">
-              <span className="engineering-map-index">02</span>
-              <div>
-                <p>Application</p>
-                <span>Node.js · REST APIs · Motion</span>
-              </div>
-            </div>
-            <div className="engineering-map-row">
-              <span className="engineering-map-index">03</span>
-              <div>
-                <p>Data</p>
-                <span>PostgreSQL · Supabase</span>
-              </div>
-            </div>
+          <div className="mt-3 flex sm:mt-5">
+            <SocialLinks size="md" />
           </div>
         </div>
       </section>
