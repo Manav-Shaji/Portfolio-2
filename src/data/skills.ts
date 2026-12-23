@@ -9,19 +9,19 @@ export const skillGroups = [
   {
     title: 'Frontend',
     icon: 'code',
-    description: 'I use React and Next.js to build responsive pages that work with touch and keyboard controls.',
-    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'CSS', 'Bootstrap', 'Motion', 'Accessibility'],
+    description: 'I build responsive interfaces with HTML, CSS, JavaScript, Bootstrap and React.',
+    items: ['React', 'JavaScript', 'HTML', 'CSS', 'Bootstrap', 'Responsive design'],
   },
   {
     title: 'Backend',
     icon: 'backend',
-    description: 'I build REST endpoints with Node.js and Express, validate input and save data in a database.',
-    items: ['Node.js', 'Express', 'REST APIs', 'PostgreSQL', 'Supabase', 'Auth flows'],
+    description: 'I’m learning to build REST APIs with Node.js and Express and work with MongoDB through my MERN training.',
+    items: ['Node.js (learning)', 'Express (learning)', 'REST APIs (learning)', 'MongoDB (learning)'],
   },
   {
     title: 'Product and workflow',
     icon: 'product',
-    description: 'I break designs into reusable components, track changes in Git and test layouts across screen sizes.',
-    items: ['Git', 'GitHub', 'Component design', 'Debugging', 'Performance tuning', 'Testing'],
+    description: 'I practice reusable component design, track changes with Git and GitHub, and test layouts across screen sizes.',
+    items: ['Git', 'GitHub', 'VS Code', 'Component design', 'Debugging', 'Testing'],
   },
 ] satisfies readonly SkillGroup[];

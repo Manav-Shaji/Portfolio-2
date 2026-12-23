@@ -15,7 +15,7 @@ export const profile = {
 
 export const focusPoints = [
   'Designing forms that work on small screens and with a keyboard.',
-  'Connecting React components to Express routes.',
+  'Learning to connect React components to Express routes.',
   'Handling slow requests and showing useful error messages.',
 ] as const;
 
@@ -23,7 +23,7 @@ export const aboutStatement =
   'I’m Manav Shaji, a developer based in Kozhikode, Kerala. I’ve completed my MCA and I’m currently training in the MERN stack.';
 
 export const aboutInterests =
-  'I enjoy building a feature from the first tap to the API response. With a form, for example, I like figuring out how to make it easy to fill in on a phone, validate the data on the server and help someone recover if a request fails.';
+  'I enjoy building responsive interfaces and learning how to connect them to APIs. I also explore AI-assisted development to turn my own ideas into working applications.';
 
 const siteData = {
   email: 'manav.shaji.m@gmail.com',
@@ -31,13 +31,13 @@ const siteData = {
   resumeUrl: '/Resume.pdf' as string | null,
   marquee: [
     'React',
-    'Next.js',
+    'HTML',
     'JavaScript',
     'CSS',
     'Bootstrap',
-    'Motion',
+    'Express',
     'Node.js',
-    'PostgreSQL',
+    'MongoDB',
   ],
 } as const;
 
